@@ -29,19 +29,21 @@
 # floti setup, update and uninstall, and docs/PACKAGING.md in the floti
 # repository). When the code changes, change this to match.
 title: Install Floti
-description: Install Floti on macOS, Windows or Linux with one command. Remote hosts, file locations, updating and uninstalling.
-lede: Run this in a terminal, or in PowerShell on Windows.
-notice: Floti isn't released yet. These commands start working with the first stable release.
+description: Install Floti on macOS, Windows or Linux with one command. Learn how to connect remote hosts, find Floti’s files, update Floti or uninstall it.
+lede: Run this command in your terminal. On Windows, use PowerShell.
+notice: Floti isn’t out yet. These commands will work when the first stable release is available.
 ---
 
 ## What gets installed
 
-- **Floti host** runs your sessions in the background, so they keep going when Floti desktop is closed. It comes with the `floti` command. It starts at sign-in on macOS and Linux, and when it's needed on Windows. On a Linux server it runs from boot (setup tells you if that needs an admin).
-- **Floti desktop** is the app, for computers with a screen (macOS on Apple Silicon, Windows and Linux on x64). Setup asks before installing it, and you can add it later with `floti add desktop`.
+- **Floti host** comes with the `floti` command and runs your sessions in the background even when Floti desktop is closed. It starts when you sign in on macOS and Linux, or as needed on Windows.
 
-Setup also adds the `floti` command to your PATH. On macOS and Linux that's one line, marked `# added by floti`, at the end of your shell's startup file.
+  On a Linux server, Floti host starts at boot. Setup tells you if you need admin rights for that.
+- **Floti desktop** is the app for computers with a screen (macOS on Apple Silicon, Windows and Linux on x64). Setup asks if you want to install it now, or you can add it later with `floti add desktop`.
 
-The install script downloads Floti host from the [GitHub release](https://github.com/floti-dev/floti/releases), checks its SHA-256 and runs `floti setup`. To read the script first:
+Setup adds the `floti` command to your PATH. On macOS and Linux, it adds one line marked `# added by floti` to the end of your shell’s startup file.
+
+The install script downloads Floti host from the [GitHub release](https://github.com/floti-dev/floti/releases) and checks its SHA-256 checksum before running `floti setup`. To read the script first, run the command for your system below.
 
 ```sh
 curl -fsSL https://floti.dev/install.sh
@@ -53,12 +55,12 @@ irm https://floti.dev/install.ps1
 
 ## Set up a remote host
 
-A remote host is another computer, such as a server, a second PC or a WSL distro, whose sessions show up in Floti desktop.
+Add a remote host to see its sessions in Floti desktop. It can be a server, another PC or a WSL distro.
 
-1. Check that `ssh <name>` logs you in from a terminal without a password or host-key prompt. Floti desktop connects with your own SSH and can't answer prompts.
+1. Run `ssh <name>` in your terminal and make sure you can sign in without a password or host-key prompt. Floti desktop uses your SSH setup and can’t answer prompts.
 2. Install Claude Code on that computer and sign in.
-3. In Floti desktop, open Settings > Hosts and click **Add a host…**. Pick the computer from your SSH config or type its target, such as `you@build-box`. WSL distros on this PC are listed there too.
-4. Floti desktop checks the computer, offers to install Floti host there if it's missing, and connects. The host's sessions appear in your sidebar under its name.
+3. In Floti desktop, go to Settings > Hosts and click **Add a host…**. Pick a computer from your SSH config, enter an SSH target like `you@build-box` or select a WSL distro listed on this PC.
+4. Floti desktop checks the computer and offers to install Floti host if it’s missing. Once it connects, you’ll see the sessions under the host’s name in the sidebar.
 
 To install Floti host by hand instead, run the install command on that computer, then add it in Floti desktop.
 
@@ -95,7 +97,9 @@ To install Floti host by hand instead, run the install command on that computer,
 floti update
 ```
 
-This updates Floti host to the newest stable release without ending your sessions. If Floti desktop is installed, it updates the next time you quit it. Every download is checked against Floti's signing key before anything is replaced.
+This updates Floti host to the latest stable release without ending your sessions. If you have Floti desktop installed, it updates the next time you quit it.
+
+Floti checks every download against its signing key before replacing anything.
 
 Floti host also checks for a new release once a day and updates itself. You can turn that off in Floti desktop under Settings > Updates.
 
@@ -105,13 +109,15 @@ Floti host also checks for a new release once a day and updates itself. You can 
 floti uninstall
 ```
 
-This removes Floti host, Floti desktop, the host's autostart and the PATH entry. It stops Floti host first, which ends any running sessions. Your data and config stay; add `--purge` to remove them too.
+Uninstalling stops Floti host, which ends any running sessions. It then removes Floti host, Floti desktop, the host’s autostart entry and the PATH entry.
+
+You keep your data and config unless you add `--purge`.
 
 On Linux, lingering stays on. Turn it off with `loginctl disable-linger`.
 
 ## Install by hand
 
-Every release file has a minisign signature next to it, named `<file>.minisig`.
+Look for the minisign signature named `<file>.minisig` next to each release file.
 
 1. Find the Floti host file for your computer on the [latest release](https://github.com/floti-dev/floti/releases/latest):
 
@@ -166,4 +172,6 @@ Move-Item $f "$bin\floti.exe"
 
 ## Privacy
 
-Floti has no telemetry or crash reporting. The only request it makes on its own is the daily update check, to floti.dev and GitHub. Floti host only accepts connections from its own computer, and other computers reach it over SSH.
+Floti has no telemetry or crash reporting. The only request it makes on its own is a daily check for updates at floti.dev and GitHub.
+
+Floti host accepts connections only from the computer it runs on. Other computers connect through SSH.
