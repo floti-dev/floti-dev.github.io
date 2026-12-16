@@ -7,7 +7,7 @@
 # The browser tab's title, and the summary search engines and link previews show.
 page:
   title: Floti
-  description: Be the captain of your fleet of coding agents. Every agent you run, on every machine you own, in one window.
+  description: Run all your coding agents from one Floti window, even when they’re on different computers.
 
 # The bar along the top of the page.
 nav:
@@ -46,51 +46,55 @@ sections:
   # Composition: projects and profiles composed into one session.
   composition:
     label: Composition
-    headline: Every codebase you need, in one session.
+    headline: Work across repositories in one session.
     lede: >-
-      Add your projects to a workspace and one agent can work across all of
-      them, with each repository's own instructions and skills.
+      Add your projects to a workspace and one agent can use each repository’s
+      own instructions and skills.
 
   # The fleet: sessions that start helpers, and every machine in one window.
   fleet:
     label: The fleet
-    headline: Agents that run agents. Every machine in one window.
+    headline: One window for all your agents.
     lede: >-
-      Your agents can start helpers and hear back when they finish. Your other
-      computers show up in the same window, over the SSH you already use.
+      Your agents can start helpers that report back when they finish. Floti
+      connects to your other computers through your existing SSH setup.
 
   # Plugins.
   plugins:
     label: Plugins
-    headline: Build your own tools into it.
+    headline: Build tools your agents can use.
     lede: >-
-      Extend Floti with your own views, features and tools your agents can
-      use.
+      Write a plugin to add your own views and features to Floti, like a task
+      board your agents can update.
 
   # Built-in tools: the browser.
   browser:
     label: Built-in tools
-    headline: A browser your agents can drive.
+    headline: Watch your agents use the browser.
     lede: >-
-      Your agents open pages, click through them and take screenshots in a
-      browser pane next to their terminal, where you can watch.
+      Your agent can open pages in a pane beside its terminal, where you can
+      follow along as it clicks through and takes screenshots.
 
   # Persistence: sessions outlive the window.
   persistence:
     label: Persistence
-    headline: Sessions outlive the window.
+    headline: Your sessions keep running when you quit.
     lede: >-
-      Floti host runs on each machine and keeps your sessions running when
-      Floti desktop closes, crashes or updates.
+      Floti host runs your sessions on each computer, even if Floti desktop
+      crashes or updates.
 
   # Install: the last section, with the install command again. The only place
   # the page names an agent.
   install:
     label: Install
-    headline: Launch your fleet.
-    lede: >-
-      One command installs Floti, and it keeps itself up to date. It works with
-      Claude Code today, with more agents on the way.
+    # The row of agent marks under the paragraph: the agents Floti supports in
+    # full colour, then the ones still to come, greyed out.
+    agents:
+      claude_code: Claude Code
+      codex: Codex
+      gemini: Gemini
+      pi: Pi
+      planned: not yet supported # read out by screen readers after each greyed agent's name
     guide_link: Install guide
     github_link: Floti on GitHub
 
@@ -126,55 +130,50 @@ demos:
       update: Update it
       open: Open Floti
     host: Floti host on this PC
-    closed: Floti desktop is closed, and its sessions are still running.
+    closed: Floti desktop is closed. Your sessions are still running.
     crashed: Floti desktop crashed, but everything it started is still running.
     updating: Updating Floti
     updated: Floti updated
     away: while you were away
   descriptions:
     hero: >-
-      The Floti window: a project opens from the sidebar, a session starts in it,
-      another tab's status changes to needs you, the session starts two helpers that appear
-      beside it as a family, and a note opens in Files.
+      A project opens from Floti’s sidebar and a session starts as another tab
+      changes to “needs you.” The session starts two helpers in adjoining
+      panes before a note opens in Files.
     composition: >-
-      A workspace takes three projects: harbor-api, tidewater-web and
-      lantern-docs. Each joins the session with its own instructions and skills,
-      and the backend profile adds shared instructions, skills and tools on top.
-      The session opens in a launch folder that links all three repositories, and
-      the agent adds a delivery note to the checkout form and to the API that
-      saves it, editing two of the three repositories.
+      A workspace links harbor-api, tidewater-web and lantern-docs in one
+      launch folder. The session uses each project’s instructions and skills
+      along with the backend profile’s shared instructions, skills and tools.
+      The agent edits two repositories to add a delivery note to the checkout
+      form and save it through the API.
     fleet: >-
-      One Floti window shows three machines in its sidebar: this PC, a server
-      called build-box 24 milliseconds away and a laptop 41 milliseconds away,
-      each with its sessions. A lead session on this PC, fix upload retry,
-      starts three helpers from its terminal, also on this PC: scout, tester and
-      docs. Each opens as a pane tied to the lead and appears under it in the
-      sidebar, and tester starts a helper of its own, fixture-gen. Meanwhile, on
-      build-box, a nightly build session starts a helper of its own, which
-      finishes, and on the laptop a meal planner session ends its turn. Tester
-      stops to ask whether it may raise a test timeout; you can answer it, or it
-      is answered for you after a few seconds. As each helper finishes, its
-      report travels back to the lead and its pane folds into a small stopped
-      chip. With all three reported, the lead merges the fix.
+      Floti’s sidebar shows sessions on this PC, the build-box server (24
+      milliseconds) and a laptop (41 milliseconds). On this PC, the lead
+      session “fix upload retry” starts scout, tester and docs from its
+      terminal. Each helper has a pane linked to the lead and a row below it
+      in the sidebar. Tester starts fixture-gen, then asks to raise a test
+      timeout. You can answer or let the demo answer after a few seconds. The
+      nightly build on build-box runs a helper to completion, and the laptop’s
+      meal planner ends its turn. As each local helper reports back, its pane
+      shrinks to a “stopped” label. The lead merges the fix once all three
+      reports are in.
     plugins: >-
-      A task board plugin opens as a page in the sidebar. The session lists the
-      open tasks through the plugin's tools, takes HB-14, Retry uploads on a 503,
-      and the card moves from To do to In progress on its own.
+      A plugin adds a task board to the sidebar. When the agent uses the
+      plugin to list open tasks and take HB-14 (Retry uploads on a 503), the
+      card moves from To do to In progress.
     browser: >-
-      A session opens its app's checkout page in a browser pane beside its
-      terminal, types a name, an email and a card number, presses Pay, and takes a
-      screenshot. The terminal lists each browser tool call, and the session
-      reports that payment fails because the server rejects a card number with
-      spaces.
+      The agent fills in the name, email and card number on the checkout page
+      beside its terminal, clicks Pay and takes a screenshot. The terminal
+      lists each browser tool call, and the agent reports that payment failed
+      because the server rejects card numbers with spaces.
     persistence: >-
-      A Floti window with four sessions working. Buttons under it close Floti,
-      crash it or update it. Each time the window goes, the host on this PC keeps
-      every session running, drawn as a line of ships still counting turns while
-      a clock shows the time passing. When Floti opens again it is on the same
-      tabs, and each terminal marks what happened while you were away.
+      Use the buttons below the window to close, crash or update Floti. Floti
+      host on this PC keeps all four sessions running as a clock ticks and
+      each ship counts turns. When Floti reopens the same tabs, each terminal
+      marks what happened while you were away.
 
 # The line along the bottom of the page: the ship, this line, and on the right
 # the licence, linked to the LICENSE file in the floti repository.
 footer:
-  line: Floti is Old Norse for a fleet, said FLOH-tee.
+  line: Floti (pronounced FLOH-tee) is Old Norse for “fleet.”
   license: Open source, MIT License

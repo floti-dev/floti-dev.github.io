@@ -7,6 +7,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Logo from '../components/Logo.astro';
 import InstallBox from '../components/InstallBox.astro';
+import AgentMarks from '../components/AgentMarks.astro';
 import Parallax from '../components/Parallax.astro';
 import Feature from '../components/Feature.astro';
 import HeroDemo from '../components/demos/HeroDemo.astro';
@@ -55,9 +56,8 @@ const { hero, sections } = copy;
     <section class="feature launch wrap" aria-labelledby="install">
       <div class="feature-text">
         <Logo kind="word" class="launch-word" />
-        <p class="eyebrow lead">{sections.install.label}</p>
-        <h2 class="h2" id="install">{sections.install.headline}</h2>
-        <p class="lede">{sections.install.lede}</p>
+        <h2 class="eyebrow lead" id="install">{sections.install.label}</h2>
+        <AgentMarks />
         <InstallBox id="launch" />
         <p class="launch-links">
           <a href={INSTALL}>{sections.install.guide_link}</a>

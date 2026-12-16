@@ -97,7 +97,7 @@ import Logo from '../Logo.astro';
         </div>
         <div class="view fam" data-k="view-fix">
           <div class="fam-parent" data-k="fam-parent">
-            <div class="fw-term" data-k="term-fix"><span class="ln" data-k="l-prompt"><span class="t-y">›</span> Uploads fail on a 503 and never retry. Fix it.</span><span class="ln t-dim" data-k="l">  Reading src/upload/client.ts</span><span class="ln t-dim" data-k="l">  Reading src/upload/retry.ts</span><span class="ln" data-k="l">  It gives up after the first 503.</span><span class="ln" data-k="l">  Adding backoff with jitter.</span><span class="ln" data-k="l">  <span class="t-ok">Edit</span> src/upload/retry.ts  <span class="t-ok">+18</span> <span class="t-r">−4</span></span><span class="ln" data-k="l2">  Two helpers: one finds callers, one runs tests.</span><span class="ln" data-k="l2"><span class="t-dim">  $</span> floti agent start <span class="t-b">scout</span></span><span class="ln" data-k="l2"><span class="t-dim">  $</span> floti agent start <span class="t-b">tester</span></span><span class="ln t-dim" data-k="l3">  Waiting on scout and tester.</span><span class="ln" data-k="l3"><span class="t-cursor"></span></span></div>
+            <div class="fw-term" data-k="term-fix"><span class="ln" data-k="l-prompt"><span class="t-y">›</span> Uploads fail on a 503 and never retry. Fix it.</span><span class="ln t-dim" data-k="l">  Reading src/upload/client.ts</span><span class="ln t-dim" data-k="l">  Reading src/upload/retry.ts</span><span class="ln" data-k="l">  It gives up after the first 503.</span><span class="ln" data-k="l">  Adding backoff with jitter.</span><span class="ln" data-k="l">  <span class="t-ok">Edit</span> src/upload/retry.ts  <span class="t-ok">+18</span> <span class="t-r">−4</span></span><span class="ln" data-k="l2">  One helper will find callers and one will run tests.</span><span class="ln" data-k="l2"><span class="t-dim">  $</span> floti agent start <span class="t-b">scout</span></span><span class="ln" data-k="l2"><span class="t-dim">  $</span> floti agent start <span class="t-b">tester</span></span><span class="ln t-dim" data-k="l3">  Waiting on scout and tester.</span><span class="ln" data-k="l3"><span class="t-cursor"></span></span></div>
           </div>
           <div class="fw-kids fam-kids" data-k="fam-kids">
             <div class="fw-kid">
@@ -113,7 +113,7 @@ import Logo from '../Logo.astro';
         <div class="view gone" data-k="view-notes">
           <div class="fw-doc">
             <h4 data-k="doc">Upload retries</h4>
-            <p data-k="doc">The client now retries a 503 three times, with backoff and jitter, and gives up with a clear error after that.</p>
+            <p data-k="doc">After a 503, the client retries three times with backoff and jitter. If all three attempts fail, it stops and shows a clear error.</p>
             <h5 data-k="doc">Left to do</h5>
             <ul data-k="doc"><li>Retry on 429 as well</li><li>Log each retry with its attempt number</li></ul>
             <h5 data-k="doc">Try it</h5>
@@ -129,7 +129,7 @@ import Logo from '../Logo.astro';
       <span class="grp"><span class="dot"></span><span class="swap"><span data-k="st-1" class="gone">1 working</span><span data-k="st-2" class="gone">2 working</span><span data-k="st-3">3 working</span></span></span>
       <span class="grp need" data-k="st-need"><span class="dot need"></span>1 needs you</span>
       <span class="bar wide"></span>
-      <span class="wide">This PC · quit keeps sessions</span>
+      <span class="wide">This PC · sessions run after you quit</span>
     </Fragment>
   </FlotiWindow>
   <svg class="cursor gone" data-k="cursor" viewBox="0 0 18 22"><path d="M2 2l12.5 11.2-5.6.6 3.2 6.6-2.6 1.2-3.2-6.7L2 19z" /></svg>

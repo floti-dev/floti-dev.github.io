@@ -31,7 +31,12 @@ const SHAPE = {
     plugins: { label: TEXT, headline: TEXT, lede: TEXT },
     browser: { label: TEXT, headline: TEXT, lede: TEXT },
     persistence: { label: TEXT, headline: TEXT, lede: TEXT },
-    install: { label: TEXT, headline: TEXT, lede: TEXT, guide_link: TEXT, github_link: TEXT },
+    install: {
+      label: TEXT,
+      agents: { claude_code: TEXT, codex: TEXT, gemini: TEXT, pi: TEXT, planned: TEXT },
+      guide_link: TEXT,
+      github_link: TEXT,
+    },
   },
   demos: {
     buttons: { replay: TEXT, pause: TEXT, play: TEXT },

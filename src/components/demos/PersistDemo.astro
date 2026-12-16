@@ -96,12 +96,12 @@ const sessions: Session[] = [
     pool: [
       ['', '› Plan next week from the pantry.'],
       ['dim', '  Reading pantry.yaml'],
-      ['', '  12 items, 3 near their date.'],
+      ['', '  12 items, 3 expiring soon.'],
       ['ok', '  Wrote plans/week-47.md'],
       ['', '  Shopping list: 9 items.'],
       ['ok', '  Wrote lists/week-47.md'],
       ['dim', '  Reading recipes/'],
-      ['', '  Swapped Thursday for the lentil soup.'],
+      ['', '  Changed Thursday’s meal to lentil soup.'],
     ],
   },
 ];
@@ -162,7 +162,7 @@ const atRest = sessions.map((s) => ({
           <span class="bar"></span>
           <span class="grp"><span class="dot"></span>4 working</span>
           <span class="bar wide"></span>
-          <span class="wide">This PC · quit keeps sessions</span>
+          <span class="wide">This PC · sessions run after you quit</span>
         </Fragment>
       </FlotiWindow>
     </div>
