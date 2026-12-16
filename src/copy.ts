@@ -33,8 +33,6 @@ const SHAPE = {
     persistence: { label: TEXT, headline: TEXT, lede: TEXT },
     install: {
       label: TEXT,
-      headline: TEXT,
-      lede: TEXT,
       agents: { claude_code: TEXT, codex: TEXT, gemini: TEXT, pi: TEXT, planned: TEXT },
       guide_link: TEXT,
       github_link: TEXT,

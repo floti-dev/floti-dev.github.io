@@ -87,9 +87,6 @@ sections:
   # the page names an agent.
   install:
     label: Install
-    headline: Install Floti with one command.
-    lede: >-
-      Floti keeps itself up to date. Supports Claude Code and Codex.
     # The row of agent marks under the paragraph: the agents Floti supports in
     # full colour, then the ones still to come, greyed out.
     agents:
