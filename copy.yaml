@@ -89,8 +89,16 @@ sections:
     label: Install
     headline: Launch your fleet.
     lede: >-
-      One command installs Floti, and it keeps itself up to date. It works with
-      Claude Code today, with more agents on the way.
+      One command installs Floti, and it keeps itself up to date. Supports
+      Claude Code and Codex.
+    # The row of agent marks under the paragraph: the agents Floti supports in
+    # full colour, then the ones still to come, greyed out.
+    agents:
+      claude_code: Claude Code
+      codex: Codex
+      gemini: Gemini
+      pi: Pi
+      planned: not yet supported # read out by screen readers after each greyed agent's name
     guide_link: Install guide
     github_link: Floti on GitHub
 
