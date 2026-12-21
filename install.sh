@@ -2,7 +2,7 @@
 #
 #   curl -fsSL https://floti.dev/install.sh | sh
 #
-# It installs floti 3.3.1 in your own folder, ~/.local/bin, with no admin
+# It installs floti 3.4.0 in your own folder, ~/.local/bin, with no admin
 # rights, then runs `floti setup`, which starts the Floti host at each sign-in
 # and, when ~/.local/bin is not on your PATH, adds the one line that puts it
 # there to the startup file your shell reads, and says which file.
@@ -90,8 +90,8 @@ floti_get() {
     echo "$dir/floti"
   }
 
-  version='3.3.1'
-  release='https://github.com/floti-dev/floti/releases/download/v3.3.1'
+  version='3.4.0'
+  release='https://github.com/floti-dev/floti/releases/download/v3.4.0'
 
   system=$(uname -s)
   machine=$(uname -m)
@@ -110,9 +110,9 @@ floti_get() {
     cpu=arm64
   fi
   case "$os-$cpu" in
-    macos-arm64) sha256='a6e01d836ff69b0e8bec564622eaa4a8200c6ab0d9281bdbc47a44dde2882904' ;;
-    linux-x64) sha256='2c7cf83a7242ef520310eb4b5e6b8d4d24776ff5bd9af9e1aeebd71944b8281e' ;;
-    linux-arm64) sha256='e83f3ff5c7d562d839eb03c3382fbc480599e17e42b63c7974a4b03c418201d6' ;;
+    macos-arm64) sha256='0ad90ca84468edb8e705ed4cbaa7dfba6c02281ab2b63f5666e6da5025f799b9' ;;
+    linux-x64) sha256='eae15f954a8171ca880e0880a406a381a8cf492cca262e90ee34f948215a0ffe' ;;
+    linux-arm64) sha256='f1c02f50e018647164d51fb0a34d61285004ee81f8e30ac17544c97644cad18a' ;;
     *)
       echo "floti install: Floti has no build for $system $machine; it runs on macOS on Apple Silicon, Linux on x64 and arm64, and Windows on x64 and arm64." >&2
       return 1
