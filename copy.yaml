@@ -92,7 +92,7 @@ sections:
     agents:
       claude_code: Claude Code
       codex: Codex
-      gemini: Gemini
+      antigravity: Antigravity
       pi: Pi
       planned: not yet supported # read out by screen readers after each greyed agent's name
     guide_link: Install guide
