@@ -29,70 +29,74 @@
 }
 .hero-start {
   flex: none;
-  width: 355px;
+  width: 380px;
   padding-bottom: 4px;
+}
+
+/* the install box, as part of the hero: the command on a line of its own,
+ * whole, over the filled Copy button and the links */
+.hero .install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  max-width: none;
+}
+.hero .install-os {
+  flex: 1 0 100%;
+}
+.hero .install-cmd {
+  display: contents;
+}
+.hero .install-line {
+  flex: 1 0 100%;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+.hero .copy {
+  height: 51px;
+  min-width: 96px;
+  padding: 0 20px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--ink);
+  border: 0;
+  border-radius: 30px;
 }
 .hero-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 20px;
   font-size: 16px;
   font-weight: 500;
 }
-.button {
+.hero-links a {
   display: inline-flex;
   align-items: center;
-  gap: 19px;
-  height: 51px;
-  padding: 0 22px;
-  font-size: 17px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--bg);
-  background: var(--ink);
-  border-radius: 30px;
-  text-decoration: none;
-}
-.button:focus-visible {
-  border-radius: 30px;
-}
-.button .icon {
-  width: 13px;
-  stroke-width: 3.6;
-}
-.hero-docs {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
+  gap: 10px;
   min-height: 44px;
   white-space: nowrap;
   color: var(--ink);
   text-decoration: none;
+}
+.hero-links .hero-guide {
+  color: var(--muted);
 }
 .hero-docs .icon {
   width: 17px;
   stroke-width: 1.8;
 }
 @media (hover: hover) {
-  .button:hover {
+  .hero .copy:hover {
     background: color-mix(in srgb, var(--ink) 88%, var(--accent));
   }
-  .hero-docs:hover {
+  .hero-links a:hover {
     text-decoration: underline;
   }
-}
-.systems {
-  display: flex;
-  margin: 17px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  line-height: 1.3;
-  color: var(--muted);
-}
-.systems li + li::before {
-  content: '/' / '';
-  margin: 0 17px;
 }
 
 /* ---------- the window's band: full width, from a little under the window's
@@ -733,10 +737,10 @@ stop.cool {
   color: var(--ink);
 }
 
-/* ---------- narrower: the buttons go under the tagline and the window loses
- * its sidebar */
+/* ---------- narrower: the install box goes under the tagline, where the two
+ * no longer fit side by side */
 
-@media (max-width: 1119.98px) {
+@media (max-width: 1199.98px) {
   .hero-text {
     display: block;
     padding: clamp(40px, 7vw, 64px) 0 clamp(30px, 6vw, 56px);
@@ -746,8 +750,14 @@ stop.cool {
   }
   .hero-start {
     width: auto;
+    max-width: 440px;
     padding: 32px 0 0;
   }
+}
+
+/* the window loses its sidebar */
+
+@media (max-width: 1119.98px) {
   .win-body {
     grid-template-columns: 48px minmax(0, 1.12fr) minmax(0, 1fr);
   }
@@ -901,33 +911,24 @@ stop.cool {
     line-height: 1.05;
   }
   .hero-start {
+    max-width: none;
     padding-top: 24px;
   }
-  .hero-links {
-    gap: 17px;
-    font-size: 14px;
+  .hero .install {
+    gap: 12px 14px;
   }
-  .button {
-    gap: 17px;
+  .hero .copy {
     height: 44px;
+    min-width: 84px;
     padding: 0 16px;
     font-size: 15px;
   }
-  .button .icon {
-    width: 12px;
-  }
-  .hero-docs {
+  .hero-links {
     gap: 14px;
+    font-size: 14px;
   }
   .hero-docs .icon {
     width: 14px;
-  }
-  .systems {
-    margin-top: 15px;
-    font-size: 12px;
-  }
-  .systems li + li::before {
-    margin: 0 15px;
   }
 
   .hero-stage {
@@ -974,6 +975,19 @@ stop.cool {
   }
 }
 @media (max-width: 369.98px) {
+  .hero .install {
+    column-gap: 10px;
+  }
+  .hero .copy {
+    min-width: 72px;
+    padding: 0 12px;
+  }
+  .hero-links {
+    gap: 10px;
+  }
+  .hero-links a {
+    gap: 7px;
+  }
   .win-controls {
     display: none;
   }

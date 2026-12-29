@@ -1,13 +1,14 @@
 ---
 /* The floti.dev home page: the tagline over the Floti window, the strip of
  * agents, and three showcases. Every word outside the drawings comes from
- * copy.yaml; the agents' names are in src/agents.ts. It ships no script of
- * its own. */
+ * copy.yaml; the agents' names are in src/agents.ts. Its only script is the
+ * install box's. */
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import AgentStrip from '../components/AgentStrip.astro';
 import Icon from '../components/Icon.astro';
+import InstallBox from '../components/InstallBox.astro';
 import FlotiWindow from '../components/graphics/FlotiWindow.astro';
 import Collaboration from '../components/graphics/Collaboration.astro';
 import Setup from '../components/graphics/Setup.astro';
@@ -17,7 +18,7 @@ import { copy } from '../copy';
 import { FEATURES_ID, INSTALL, WIKI } from '../links';
 import '../styles/home.css';
 
-const { hero, showcases } = copy;
+const { hero, showcases, footer } = copy;
 ---
 
 <Base title={copy.page.title} description={copy.page.description}>
@@ -36,11 +37,12 @@ const { hero, showcases } = copy;
           }
         </h1>
         <div class="hero-start">
-          <div class="hero-links">
-            <a class="button" href={INSTALL}><Icon name="down" />{hero.install}</a>
-            <a class="hero-docs" href={WIKI}>{hero.docs}<Icon name="right" /></a>
-          </div>
-          <ul class="systems">{hero.systems.map((system) => <li>{system}</li>)}</ul>
+          <InstallBox id="hero">
+            <div class="hero-links">
+              <a class="hero-docs" href={WIKI}>{hero.docs}<Icon name="right" /></a>
+              <a class="hero-guide" href={INSTALL}>{footer.install_guide}</a>
+            </div>
+          </InstallBox>
         </div>
       </div>
       <div class="hero-stage"><FlotiWindow /></div>

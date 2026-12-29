@@ -12,7 +12,7 @@ const LIST = 'list';
 const SHAPE = {
   page: { title: TEXT, description: TEXT },
   nav: { home: TEXT, features: TEXT, docs: TEXT, github: TEXT },
-  hero: { headline: LIST, install: TEXT, docs: TEXT, systems: LIST },
+  hero: { headline: LIST, docs: TEXT },
   agents: { unsupported: TEXT },
   showcases: {
     collaboration: { headline: TEXT },

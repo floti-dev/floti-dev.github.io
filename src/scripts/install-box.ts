@@ -7,7 +7,7 @@ function onWindows(): boolean {
 }
 
 /** Picks the visitor's system and runs the copy button. */
-export function initInstall(): void {
+function initInstall(): void {
   const windows = onWindows();
   document.querySelectorAll<HTMLElement>('[data-install]').forEach((box) => {
     const radio = box.querySelector<HTMLInputElement>(`input[value="${windows ? 'windows' : 'unix'}"]`);
@@ -48,3 +48,5 @@ export function initInstall(): void {
     });
   });
 }
+
+initInstall();

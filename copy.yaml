@@ -25,12 +25,7 @@ hero:
     - The workspace
     - for a *new era* of
     - "*software development*."
-  install: Install Floti
-  docs: Read the docs
-  systems: # under the buttons, with a slash between them
-    - macOS
-    - Windows
-    - Linux
+  docs: Read the docs # beside the install box's Copy button
 
 # The strip of agents under the window.
 agents:
@@ -76,10 +71,10 @@ graphics:
 
 # The line along the bottom of the pages.
 footer:
-  install_guide: Install guide
+  install_guide: Install guide # also in the hero, after Read the docs
   github: GitHub
 
-# The install command box at the top of the install guide.
+# The install command box, in the hero and at the top of the install guide.
 install_box:
   system: Your system # read out by screen readers for the two tabs
   unix: macOS and Linux

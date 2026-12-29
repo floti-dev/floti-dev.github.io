@@ -78,8 +78,8 @@ by hand.
   `PLAYWRIGHT_CHANNEL=chrome` to use the installed Chrome when that Playwright
   has no browser of its own.
 - The Floti window and the showcases' graphics are drawn in HTML, CSS and SVG
-  and stand still. The home page needs no script; the install guide's runs its
-  install box.
+  and stand still. The only script the home page and the install
+  guide run is the install box's (`src/scripts/install-box.ts`).
 - Every page works at phone width.
 - Floti's release job (`release.yml`'s `floti-dev` job, in the floti
   repository) commits `install.sh`, `install.ps1`, `update.json` and
