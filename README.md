@@ -62,11 +62,15 @@ by hand.
   `src/layouts/Base.astro` repeat each look's ground.
 - Type is IBM Plex Sans, with JetBrains Mono for commands and code. In Salt
   the tagline's blue words are in Gelasio italic.
-- The ship, the wordmark and the lockup in `src/assets/brand/` are the
-  approved logo's vector files, cropped to the art. The pages show the
-  one-colour ship beside the wordmark, coloured from the tokens.
-  The tab icons in `public/` are the round mark: an SVG, a 32px PNG and the
-  180px touch icon.
+- `src/assets/brand/` holds the logo's vector files: the wordmark, and the
+  ship in a cut for each size the pages draw it at, less detailed the smaller
+  it is. `ship-mid.svg` is for 40 to 127px (the bar, the footer, the not-found
+  page and the share picture), `ship-least.svg` for 28 to 39px (the same on a
+  phone) and `ship-least-plain-sail.svg` for less than 28px (the drawn Floti
+  window). They are coloured from the tokens.
+- The tab icons in `public/` are the dragon's head, as on the app's icon:
+  `favicon.svg` and the 32px PNG are `assets/brand/icon-dragon-circle.svg` in
+  the floti repository, and the 180px touch icon is `icon-dragon.svg` there.
 - `public/og.png` is the 1200x630 picture a shared link shows: the logo over
   the hero's tagline in Ink. The home page's and the install guide's `og:` and
   `twitter:` meta point to it (`src/layouts/Base.astro`). It is

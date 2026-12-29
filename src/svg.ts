@@ -10,3 +10,8 @@ export function inlineSvg(source: string, className: string, label?: string): st
     .replace(/\s(role|aria-label)="[^"]*"/g, '')
     .replace('<svg ', `<svg class="${className}" ${a11y} `);
 }
+
+/** The file's drawing as a symbol, for `<use href="#id">`. */
+export function svgSymbol(source: string, id: string): string {
+  return source.trim().replace(/<svg xmlns="[^"]*"/, `<symbol id="${id}"`).replace('</svg>', '</symbol>');
+}

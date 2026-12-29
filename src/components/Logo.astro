@@ -1,16 +1,19 @@
 ---
-/* The brand artwork in src/assets/brand, taken from the vector files of the
- * approved logo: the one-colour ship and the wordmark, each in the colour the
- * page gives it (global.css). */
-import ship from '../assets/brand/ship-silhouette.svg?raw';
+/* The brand artwork in src/assets/brand, in the colours the page gives it
+ * (global.css): the wordmark, and the ship in the cut for a small size, for a
+ * place that shows it at one size only. Brand.astro draws the ship beside the
+ * wordmark. */
+import ship from '../assets/brand/ship-least-plain-sail.svg?raw';
 import word from '../assets/brand/wordmark.svg?raw';
 import { inlineSvg } from '../svg';
 
 interface Props {
-  kind: 'ship' | 'word';
+  /** ship-small: the ship under 28px. */
+  kind: 'ship-small' | 'word';
 }
 
 const { kind } = Astro.props;
+const [source, className] = { 'ship-small': [ship, 'ship ship-small'], word: [word, 'logo-word'] }[kind];
 ---
 
-<Fragment set:html={inlineSvg({ ship, word }[kind], `logo-${kind}`)} />
+<Fragment set:html={inlineSvg(source, className)} />

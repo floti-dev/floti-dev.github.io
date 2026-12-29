@@ -1,0 +1,9 @@
+---
+/* The ship's two cuts that Brand.astro shows, once a page however often it
+ * shows them: mid for 40 to 127px, least for 28 to 39px. */
+import least from '../assets/brand/ship-least.svg?raw';
+import mid from '../assets/brand/ship-mid.svg?raw';
+import { svgSymbol } from '../svg';
+---
+
+<svg class="ship-cuts" width="0" height="0" aria-hidden="true" focusable="false"><Fragment set:html={svgSymbol(mid, 'ship-mid') + svgSymbol(least, 'ship-least')} /></svg>

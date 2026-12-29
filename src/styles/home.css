@@ -155,7 +155,7 @@
   white-space: nowrap;
   color: var(--win-title);
 }
-.win-title .logo-ship {
+.win-title .ship {
   width: 25px;
   color: inherit;
 }

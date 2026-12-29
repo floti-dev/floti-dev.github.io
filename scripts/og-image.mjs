@@ -57,7 +57,7 @@ async function readBrand(name) {
 }
 
 async function main() {
-  const [headline, ship, word] = await Promise.all([readHeadline(), readBrand('ship-silhouette'), readBrand('wordmark')]);
+  const [headline, ship, word] = await Promise.all([readHeadline(), readBrand('ship-mid'), readBrand('wordmark')]);
   const { chromium } = await loadPlaywright(process.argv[2] ?? process.env.PLAYWRIGHT);
 
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });

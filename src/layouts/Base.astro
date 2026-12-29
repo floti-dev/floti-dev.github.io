@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ShipCuts from '../components/ShipCuts.astro';
 import { copy } from '../copy';
 import { headlineText } from '../../scripts/headline.mjs';
 
@@ -71,7 +72,7 @@ const csp = [
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1012" />
     <!-- the drawings' numbers are not phone numbers to iOS -->
     <meta name="format-detection" content="telephone=no" />
-    <!-- the round mark: a PNG for browsers without SVG icons, the SVG, and
+    <!-- the dragon's head: a PNG for browsers without SVG icons, the SVG, and
          the touch icon -->
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -79,6 +80,7 @@ const csp = [
     <script is:inline src="/head.js"></script>
   </head>
   <body>
+    <ShipCuts />
     <!-- a page that needs a script brings its own -->
     <slot />
   </body>

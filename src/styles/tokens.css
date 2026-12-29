@@ -29,6 +29,9 @@
   --tagline-blue: italic 400 1.05em/0 var(--serif);
   --tagline-tracking: -0.06em;
 
+  /* the dragon's eye on the ship, the same in both looks */
+  --ship-eye: #e2603a;
+
   /* the agents' own colours, the same in both looks */
   --claude: #e47849;
   --antigravity: #6596ee;

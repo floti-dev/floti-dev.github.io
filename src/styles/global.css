@@ -109,15 +109,33 @@ code {
   align-items: center;
   gap: 12px;
 }
-.logo-ship {
-  width: 44px;
+.ship-cuts {
+  position: absolute;
+}
+.ship {
+  flex: none;
   color: var(--accent);
+}
+.ship .eye,
+.ship-cuts .eye {
+  fill: var(--ship-eye);
+}
+/* square, but no taller in the layout than the ship's own height */
+.ship-mid {
+  width: 44px;
+  height: 44px;
+  margin-block: -1.9px;
+}
+.ship-least {
+  display: none;
+  width: 32px;
+  height: 32px;
+  margin-block: -1.4px;
 }
 .logo-word {
   width: 93px;
   color: var(--ink);
 }
-.logo-ship *,
 .logo-word * {
   fill: currentColor;
 }
@@ -176,8 +194,11 @@ code {
   .brand {
     gap: 7px;
   }
-  .logo-ship {
-    width: 32px;
+  .ship-mid {
+    display: none;
+  }
+  .ship-least {
+    display: block;
   }
   .logo-word {
     width: 70px;
