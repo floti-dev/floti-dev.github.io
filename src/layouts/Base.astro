@@ -1,16 +1,18 @@
 ---
 import '../styles/global.css';
 import { copy } from '../copy';
+import { headlineText } from '../../scripts/headline.mjs';
 
 interface Props {
   title: string;
-  description: string;
+  /** The page's summary; a page without one gets no link preview. */
+  description?: string;
 }
 
 const { title, description } = Astro.props;
 
 // What a shared link shows: the page's title and description, and
-// public/og.png (scripts/og-image.mjs), which shows the lockup and the hero's
+// public/og.png (scripts/og-image.mjs), which shows the logo and the hero's
 // tagline, so the tagline is its alt. Link previews need absolute URLs.
 if (!Astro.site) throw new Error('astro.config.mjs must set site: og:url and og:image are absolute URLs.');
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -18,7 +20,7 @@ const image = {
   url: new URL('/og.png', Astro.site).href,
   width: 1200,
   height: 630,
-  alt: copy.hero.headline,
+  alt: headlineText(copy.hero.headline),
 };
 
 // The site's own files and nothing else: no inline script or style, nothing
@@ -42,23 +44,32 @@ const csp = [
     <meta http-equiv="Content-Security-Policy" content={csp} />
     <meta name="referrer" content="no-referrer" />
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={image.url} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content={String(image.width)} />
-    <meta property="og:image:height" content={String(image.height)} />
-    <meta property="og:image:alt" content={image.alt} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image.url} />
-    <meta name="twitter:image:alt" content={image.alt} />
-    <meta name="color-scheme" content="dark" />
-    <!-- the demos' numbers (a test card, timers) are not phone numbers to iOS -->
+    {
+      description && (
+        <Fragment>
+          <meta name="description" content={description} />
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={pageUrl} />
+          <meta property="og:image" content={image.url} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content={String(image.width)} />
+          <meta property="og:image:height" content={String(image.height)} />
+          <meta property="og:image:alt" content={image.alt} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={image.url} />
+          <meta name="twitter:image:alt" content={image.alt} />
+        </Fragment>
+      )
+    }
+    <meta name="color-scheme" content="light dark" />
+    <!-- the browser's own bar, in the page's ground: Salt and Ink (tokens.css) -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1012" />
+    <!-- the drawings' numbers are not phone numbers to iOS -->
     <meta name="format-detection" content="telephone=no" />
     <!-- the round mark: a PNG for browsers without SVG icons, the SVG, and
          the touch icon -->
@@ -68,7 +79,7 @@ const csp = [
     <script is:inline src="/head.js"></script>
   </head>
   <body>
-    <!-- each page brings its own script -->
+    <!-- a page that needs a script brings its own -->
     <slot />
   </body>
 </html>

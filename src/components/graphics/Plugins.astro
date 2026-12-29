@@ -1,0 +1,28 @@
+---
+/* Bring your own tools into Floti: a task board, with a card an agent moved. */
+import AgentMark from '../AgentMark.astro';
+import Icon from '../Icon.astro';
+import { copy } from '../../copy';
+---
+
+<div class="drawing" role="img" aria-label={copy.graphics.plugins}>
+  <div class="card board">
+    <div class="board-title"><Icon name="board" />Storefront<span>Task board</span></div>
+    <div class="board-columns">
+      <div>
+        <div class="board-head">In progress<span>1</span></div>
+        <div class="ticket">Update receipts</div>
+        <div class="ticket slot"></div>
+      </div>
+      <div>
+        <div class="board-head">In review<span>2</span></div>
+        <div class="ticket">Tax calculation</div>
+        <div class="ticket moved">Discount codes</div>
+      </div>
+    </div>
+    <svg class="board-arrow" viewBox="0 0 180 50" fill="none" stroke-width="3" aria-hidden="true" focusable="false">
+      <path d="M0 32C42 8 74 8 108 32M93 35L110 33L106 17"></path>
+    </svg>
+    <p class="board-log"><AgentMark agent="codex" /><span>Codex moved <b>Discount codes</b> to <b>In review</b></span></p>
+  </div>
+</div>

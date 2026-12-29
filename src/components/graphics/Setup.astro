@@ -1,0 +1,29 @@
+---
+/* Take your setup with you: the skills of a profile and two projects joined
+ * in one session. */
+import AgentMark from '../AgentMark.astro';
+import { copy } from '../../copy';
+
+const sources = [
+  { name: 'Your profile', skill: '/review' },
+  { name: 'Storefront', skill: '/storybook' },
+  { name: 'API', skill: '/db-migrate' },
+];
+---
+
+<div class="drawing setup" role="img" aria-label={copy.graphics.setup}>
+  <svg viewBox="0 0 600 360" fill="none" stroke-width="2.5" aria-hidden="true" focusable="false">
+    <path class="hot" d="M205 72C306 72 242 180 330 180"></path>
+    <path class="cool" d="M205 180H330"></path>
+    <path class="violet" d="M205 288C306 288 242 180 330 180"></path>
+    <circle cx="330" cy="180" r="6"></circle>
+  </svg>
+  <ul class="setup-sources">
+    {sources.map(({ name, skill }) => <li>{name}<code>{skill}</code></li>)}
+  </ul>
+  <div class="card setup-session">
+    <div class="setup-name"><AgentMark agent="claude-code" />Checkout</div>
+    <p>Session skills</p>
+    <ul>{sources.map(({ skill }) => <li><code>{skill}</code></li>)}</ul>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+---
+/* The Floti window under the tagline: two sessions side by side, one started
+ * by the other. It is drawn in the app's dark colours in both looks and
+ * stands still. Narrower screens leave out the second session, then the
+ * sidebar and the rail (home.css). */
+import AgentMark from '../AgentMark.astro';
+import Icon from '../Icon.astro';
+import Logo from '../Logo.astro';
+import { copy } from '../../copy';
+
+const rail = ['panels', 'folder', 'terminal', 'history', 'plus', 'settings'] as const;
+---
+
+<div class="window" role="img" aria-label={copy.graphics.window}>
+  <div class="win-title">
+    <Logo kind="ship" />
+    <span>Floti</span>
+    <span class="win-crumbs"><span>Storefront</span><span>/</span><span>Discount codes</span></span>
+    <span class="win-controls"><Icon name="minimise" /><Icon name="maximise" /><Icon name="close" /></span>
+  </div>
+
+  <div class="win-body">
+    <div class="win-rail">{rail.map((name) => <Icon name={name} />)}</div>
+
+    <div class="win-side">
+      <div class="win-row">Sessions<Icon name="plus" /></div>
+      <div class="win-row win-group"><Icon name="caret" />Storefront</div>
+      <div class="win-row on"><AgentMark agent="claude-code" />Discount codes<i class="dot"></i></div>
+      <div class="win-row win-child"><Icon name="child" /><AgentMark agent="codex" />Checkout tests<i class="dot"></i></div>
+      <div class="win-row"><AgentMark agent="codex" />Update docs<i class="dot waiting"></i></div>
+      <div class="win-row win-group next"><Icon name="caret" />build-box<span>·</span>SSH</div>
+      <div class="win-row"><AgentMark agent="claude-code" />Build preview<i class="dot"></i></div>
+    </div>
+
+    <div class="win-pane">
+      <div class="win-head"><AgentMark agent="claude-code" />Discount codes<span class="win-agent">Claude Code<span>···</span></span></div>
+      <div class="term">
+        <p class="ask">› Add discount codes to checkout. Ask Codex to cover the edge cases.</p>
+        <p class="step">Started <span class="aqua">Checkout tests</span> with Codex</p>
+        <p class="step gap">Edit <span class="dim">src/checkout.ts</span></p>
+        <div class="diff">
+          <div class="gone"><p><span>-</span>return subtotal</p></div>
+          <div class="added">
+            <p><span>+</span>const total = subtotal - discount</p>
+            <p><span>+</span>return Math.max(0, total)</p>
+          </div>
+        </div>
+        <p class="tick"><Icon name="check" />Codex reported back. All 3 tests pass.</p>
+        <p class="gap"><span class="dim">›</span> <i class="cursor"></i></p>
+      </div>
+    </div>
+
+    <div class="win-pane win-second">
+      <div class="win-head"><AgentMark agent="codex" />Checkout tests<span class="win-agent">Codex<span>···</span></span></div>
+      <div class="term">
+        <p class="ask">› Test discount codes at checkout.</p>
+        <p class="step">Run <span class="dim">pnpm test checkout</span></p>
+        <p class="tick gap"><Icon name="check" />Applies a valid code</p>
+        <p class="tick"><Icon name="check" />Rejects an expired code</p>
+        <p class="tick"><Icon name="check" />Never charges less than $0</p>
+        <p class="gap"><span class="green">3 passed</span><span class="dim time">1.28s</span></p>
+        <p class="gap sent"><Icon name="reply" />Sent to <span class="aqua">Discount codes</span></p>
+      </div>
+    </div>
+  </div>
+</div>

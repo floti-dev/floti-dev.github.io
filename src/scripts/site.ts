@@ -1,4 +1,4 @@
-/* What every page runs: the install boxes. */
+/* The install box: the visitor's system and the copy button. */
 
 function onWindows(): boolean {
   const nav = navigator as Navigator & { userAgentData?: { platform?: string } };

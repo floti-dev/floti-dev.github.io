@@ -1,0 +1,23 @@
+---
+/* The strip of agents under the Floti window (src/agents.ts): the ones Floti
+ * supports, then the others muted, which a screen reader hears in words. */
+import AgentMark from './AgentMark.astro';
+import { agents, type AgentId } from '../agents';
+import { copy } from '../copy';
+
+const ids = Object.keys(agents) as AgentId[];
+---
+
+<ul class="agents wrap">
+  {
+    ids.map((id) => (
+      <li class:list={{ unsupported: !agents[id].supported }}>
+        <AgentMark agent={id} />
+        <span>
+          {agents[id].name}
+          {!agents[id].supported && <span class="sr-only">, {copy.agents.unsupported}</span>}
+        </span>
+      </li>
+    ))
+  }
+</ul>

@@ -1,28 +1,19 @@
 ---
-/* The bar along the top of every page: the lockup linking home, and the
- * Install, Wiki and GitHub links. */
-import Logo from './Logo.astro';
+/* The bar along the top of the pages: the logo linking home, and the
+ * Features, Docs and GitHub links. A phone leaves Features out. */
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
 import { copy } from '../copy';
-import { GITHUB, HOME, INSTALL, WIKI } from '../links';
+import { FEATURES, GITHUB, HOME, WIKI } from '../links';
 
-interface Props {
-  /** The page this is, marked in the links. */
-  current?: 'install';
-}
-
-const { current } = Astro.props;
 const { nav } = copy;
 ---
 
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href={HOME} aria-label={nav.home}>
-      <Logo kind="lockup" class="brand-lockup" />
-    </a>
-    <nav class="nav-links" aria-label="Site">
-      <a href={INSTALL} aria-current={current === 'install' ? 'page' : undefined}>{nav.install}</a>
-      <a href={WIKI}>{nav.wiki}</a>
-      <a href={GITHUB}>{nav.github}</a>
-    </nav>
-  </div>
+<header class="bar wrap">
+  <a class="brand-link" href={HOME} aria-label={nav.home}><Brand /></a>
+  <nav class="bar-links" aria-label="Site">
+    <a class="bar-features" href={FEATURES}>{nav.features}</a>
+    <a href={WIKI}>{nav.docs}</a>
+    <a href={GITHUB}>{nav.github}<Icon name="out" /></a>
+  </nav>
 </header>

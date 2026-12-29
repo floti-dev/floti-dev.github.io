@@ -1,0 +1,39 @@
+---
+/* First Party Agent Collaboration: Claude Code hands the edge cases to Codex
+ * and takes the result back. On a wide page the three cards sit on a line
+ * that forks and joins; on a narrow one they stack, joined by arrows. */
+import AgentMark from '../AgentMark.astro';
+import Icon from '../Icon.astro';
+import { copy } from '../../copy';
+
+const checks = ['Valid code applies', 'Expired code rejected', 'Total never drops below $0'];
+---
+
+<div class="flow" role="img" aria-label={copy.graphics.collaboration}>
+  <svg class="flow-lines" viewBox="0 0 1160 384" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="flow-fork">
+        <stop class="hot" /><stop class="cool" offset=".35" /><stop class="cool" offset=".7" /><stop class="hot" offset="1" />
+      </linearGradient>
+    </defs>
+    <path class="hot" stroke-width="2.5" d="M300 119H860"></path>
+    <path stroke="url(#flow-fork)" stroke-width="3" d="M343 119C409 119 352 281 439 281H721C809 281 751 119 817 119"></path>
+    <path class="cool" stroke-width="2.5" d="M376 204l9 8 7-10M767 215l10-8 6 10"></path>
+    <circle class="hot" stroke-width="3" cx="343" cy="119" r="6"></circle>
+    <circle class="hot" stroke-width="3" cx="817" cy="119" r="6"></circle>
+  </svg>
+  <div class="flow-edit"><span>checkout.ts</span><span>+ return Math.max(0, total)</span></div>
+  <div class="flow-card flow-ask">
+    <div class="flow-agent"><AgentMark agent="claude-code" />Claude Code</div>
+    <p>I’ll add discount codes. Can you check the edge cases?</p>
+  </div>
+  <div class="flow-card flow-helper">
+    <div class="flow-agent"><AgentMark agent="codex" />Codex</div>
+    {checks.map((check) => <p class="flow-check"><Icon name="check" />{check}</p>)}
+  </div>
+  <div class="flow-card flow-done">
+    <div class="flow-agent"><AgentMark agent="claude-code" />Claude Code</div>
+    <p>Discount codes are ready.</p>
+    <p class="flow-receipt"><AgentMark agent="codex" />Codex<span>·</span>3 tests passed</p>
+  </div>
+</div>
