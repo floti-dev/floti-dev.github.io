@@ -174,4 +174,4 @@ Move-Item $f "$bin\floti.exe"
 
 Floti has no telemetry or crash reporting. The only request it makes on its own is a daily check for updates at floti.dev and GitHub.
 
-Floti host accepts connections only from the computer it runs on. Other computers connect through SSH.
+Floti host accepts connections only from the computer it runs on. Other computers connect through SSH. Phones can also connect through a relay if you turn on Reach this computer from anywhere.
