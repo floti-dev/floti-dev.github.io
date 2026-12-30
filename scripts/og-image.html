@@ -1,19 +1,19 @@
 <!doctype html>
 <!-- The picture a shared floti.dev link shows (public/og.png), 1200 by 630:
-     the lockup over the hero's tagline on the Sky ground. scripts/og-image.mjs
-     opens this page, puts in the lockup (src/assets/brand/lockup.svg) and the
-     tagline (copy.yaml's hero.headline), and takes the screenshot. Colours are
-     the site's tokens, type the site's own font files. -->
+     the logo over the hero's tagline, with the hero's band of colour along the
+     bottom, in the dark look, Ink. scripts/og-image.mjs opens this page, puts
+     in the logo (src/assets/brand) and the tagline (copy.yaml's
+     hero.headline), and takes the screenshot. Colours are the site's tokens,
+     type the site's own font files. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../src/styles/tokens.css" />
     <style>
       @font-face {
-        font-family: 'JetBrains Mono';
-        font-style: italic;
-        font-weight: 800;
-        src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-italic.woff2') format('woff2');
+        font-family: 'IBM Plex Sans';
+        font-weight: 500;
+        src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
       }
 
       *,
@@ -28,52 +28,67 @@
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: var(--ground);
+        background: var(--bg);
       }
 
       .card {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 44px;
-        width: 100%;
+        position: relative;
         height: 100%;
-        padding: 0 112px;
+        padding: 72px 80px;
+      }
+      .card::before,
+      .card::after {
+        content: '';
+        position: absolute;
+        inset: 530px 0 0;
+        background: var(--band);
+      }
+      .card::after {
+        background: url('../src/assets/grain.svg');
+        mix-blend-mode: overlay;
+        opacity: 0.35;
       }
 
-      /* coloured as the nav's lockup (global.css .logo-svg) */
-      .lockup svg {
-        display: block;
-        height: 168px;
-        width: auto;
+      /* coloured as the bar's logo (global.css) */
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 20px;
       }
-      .lockup .word {
-        fill: var(--word);
+      .logo svg:first-child {
+        width: 78px;
+        margin-block: -3.35px;
+        color: var(--accent);
       }
-      .lockup .light {
-        fill: var(--light);
+      .logo svg:last-child {
+        width: 164px;
+        color: var(--ink);
       }
-      .lockup .hi {
-        fill: var(--hi);
+      .logo svg:last-child * {
+        fill: currentColor;
+      }
+      .logo .eye {
+        fill: var(--ship-eye);
       }
 
-      /* the hero's h1 (global.css), at the size the hero shows it on a wide screen */
+      /* the hero's h1 (home.css) */
       h1 {
-        margin: 0;
-        font-family: 'JetBrains Mono', monospace;
-        font-style: italic;
-        font-weight: 800;
-        font-size: 56px;
-        line-height: 1.04;
-        letter-spacing: -0.025em;
-        color: var(--light);
-        text-wrap: balance;
+        width: fit-content;
+        margin: 40px 0 0;
+        font: 500 100px/0.99 var(--body);
+        letter-spacing: -0.068em;
+        white-space: nowrap;
+        color: var(--ink);
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--blue);
       }
     </style>
   </head>
   <body>
     <div class="card">
-      <div class="lockup" id="lockup"></div>
+      <div class="logo" id="logo"></div>
       <h1 id="headline"></h1>
     </div>
   </body>

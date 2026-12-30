@@ -1,17 +1,24 @@
 ---
-/* The line along the bottom of every page: the ship in one colour, the line
- * about the name, and the licence. */
-import Logo from './Logo.astro';
+/* The line along the bottom of the pages: the logo, the install guide and
+ * GitHub. */
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
 import { copy } from '../copy';
-import { LICENSE } from '../links';
+import { GITHUB, INSTALL } from '../links';
 
+interface Props {
+  /** The page this is, marked in the links. */
+  current?: 'install';
+}
+
+const { current } = Astro.props;
 const { footer } = copy;
 ---
 
-<footer class="foot">
-  <div class="foot-in">
-    <Logo kind="silhouette" class="foot-icon" />
-    <p>{footer.line}</p>
-    <a class="foot-license" href={LICENSE}>{footer.license}</a>
+<footer class="bar foot wrap">
+  <Brand />
+  <div class="bar-links">
+    <a href={INSTALL} aria-current={current === 'install' ? 'page' : undefined}>{footer.install_guide}</a>
+    <a href={GITHUB}>{footer.github}<Icon name="out" /></a>
   </div>
 </footer>

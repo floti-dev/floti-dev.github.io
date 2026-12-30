@@ -1,75 +1,76 @@
 ---
-/* The floti.dev home page. Composition first, then the fleet; plugins, the
- * browser and persistence next; the install command last.
- * Every word outside the demos' drawings comes from copy.yaml. */
+/* The floti.dev home page: the tagline over the Floti window, the strip of
+ * agents, and three showcases. Every word outside the drawings comes from
+ * copy.yaml; the agents' names are in src/agents.ts. Its only script is the
+ * install box's. */
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import Logo from '../components/Logo.astro';
+import AgentStrip from '../components/AgentStrip.astro';
+import Icon from '../components/Icon.astro';
 import InstallBox from '../components/InstallBox.astro';
-import AgentMarks from '../components/AgentMarks.astro';
-import Parallax from '../components/Parallax.astro';
-import Feature from '../components/Feature.astro';
-import HeroDemo from '../components/demos/HeroDemo.astro';
-import ComposeDemo from '../components/demos/ComposeDemo.astro';
-import FleetDemo from '../components/demos/FleetDemo.astro';
-import PluginsDemo from '../components/demos/PluginsDemo.astro';
-import BrowserDemo from '../components/demos/BrowserDemo.astro';
-import PersistDemo from '../components/demos/PersistDemo.astro';
+import FlotiWindow from '../components/graphics/FlotiWindow.astro';
+import Collaboration from '../components/graphics/Collaboration.astro';
+import Setup from '../components/graphics/Setup.astro';
+import Plugins from '../components/graphics/Plugins.astro';
+import { headlineRuns } from '../../scripts/headline.mjs';
 import { copy } from '../copy';
-import { GITHUB, INSTALL } from '../links';
+import { FEATURES_ID, INSTALL, WIKI } from '../links';
+import '../styles/home.css';
 
-const { hero, sections } = copy;
+const { hero, showcases, footer } = copy;
 ---
 
 <Base title={copy.page.title} description={copy.page.description}>
-  <Parallax />
-
   <SiteHeader />
 
   <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-text">
-        <Logo kind="word" class="hero-word" label="floti" />
-        <h1 id="hero-title">{hero.headline}</h1>
-        <InstallBox id="hero" />
-      </div>
-      <div class="hero-stage">
-        <div class="hero-ship" aria-hidden="true">
-          <div class="hero-ship-rock"><Logo kind="silhouette" /></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text wrap">
+        <h1 id="hero-title">
+          {
+            headlineRuns(hero.headline).map((runs) => (
+              <Fragment>
+                <span class="line">{runs.map(({ text, blue }) => (blue ? <em>{text}</em> : text))}</span>{' '}
+              </Fragment>
+            ))
+          }
+        </h1>
+        <div class="hero-start">
+          <InstallBox id="hero">
+            <div class="hero-links">
+              <a class="hero-docs" href={WIKI}>{hero.docs}<Icon name="right" /></a>
+              <a class="hero-guide" href={INSTALL}>{footer.install_guide}</a>
+            </div>
+          </InstallBox>
         </div>
-        <HeroDemo />
       </div>
+      <div class="hero-stage"><FlotiWindow /></div>
     </section>
 
-    <Feature id="composition" text={sections.composition} lead><ComposeDemo /></Feature>
+    <AgentStrip />
 
-    <!-- the fleet: the showpiece, in a band of the deeper ground -->
-    <div class="band">
-      <Feature id="fleet" text={sections.fleet} lead layout="center"><FleetDemo /></Feature>
-    </div>
+    <section class="showcase collaboration wrap" id={FEATURES_ID} aria-labelledby="collaboration-title">
+      <h2 id="collaboration-title">{showcases.collaboration.headline}</h2>
+      <Collaboration />
+    </section>
 
-    <Feature id="plugins" text={sections.plugins} layout="split" demo="right"><PluginsDemo /></Feature>
-    <Feature id="browser" text={sections.browser}><BrowserDemo /></Feature>
-    <Feature id="persistence" text={sections.persistence} layout="stage"><PersistDemo /></Feature>
-
-    <section class="feature launch wrap" aria-labelledby="install">
-      <div class="feature-text">
-        <Logo kind="word" class="launch-word" />
-        <h2 class="eyebrow lead" id="install">{sections.install.label}</h2>
-        <AgentMarks />
-        <InstallBox id="launch" />
-        <p class="launch-links">
-          <a href={INSTALL}>{sections.install.guide_link}</a>
-          <a href={GITHUB}>{sections.install.github_link}</a>
-        </p>
+    <section class="showcase split graphic-first wrap" aria-labelledby="setup-title">
+      <div class="split-text">
+        <h2 id="setup-title">{showcases.setup.headline}</h2>
+        <p>{showcases.setup.body}</p>
       </div>
+      <div class="split-graphic"><Setup /></div>
+    </section>
+
+    <section class="showcase split wrap" aria-labelledby="plugins-title">
+      <div class="split-text">
+        <h2 id="plugins-title">{showcases.plugins.headline}</h2>
+        <p>{showcases.plugins.body}</p>
+      </div>
+      <div class="split-graphic"><Plugins /></div>
     </section>
   </main>
 
   <SiteFooter />
-
-  <script>
-    import '../scripts/main.ts';
-  </script>
 </Base>

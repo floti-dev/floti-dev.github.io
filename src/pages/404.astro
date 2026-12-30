@@ -1,0 +1,18 @@
+---
+/* The page GitHub Pages answers a made-up address with: dist/404.html. */
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import { copy } from '../copy';
+import { HOME } from '../links';
+
+const { not_found: text } = copy;
+---
+
+<Base title={text.title}>
+  <main class="missing wrap">
+    <Brand />
+    <p class="eyebrow">{text.code}</p>
+    <h1>{text.headline}</h1>
+    <a href={HOME}>{text.link}</a>
+  </main>
+</Base>

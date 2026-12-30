@@ -1,4 +1,4 @@
-/* The page's wording, read from copy.yaml at the repository root.
+/* The pages' wording, read from copy.yaml at the repository root.
  *
  * SHAPE lists every entry the page uses. Each is checked at build time: a
  * missing or empty entry stops the build with a message naming it, and an
@@ -11,8 +11,16 @@ const LIST = 'list';
 
 const SHAPE = {
   page: { title: TEXT, description: TEXT },
-  nav: { home: TEXT, install: TEXT, wiki: TEXT, github: TEXT },
-  hero: { headline: TEXT },
+  nav: { home: TEXT, features: TEXT, docs: TEXT, github: TEXT },
+  hero: { headline: LIST, docs: TEXT },
+  agents: { unsupported: TEXT },
+  showcases: {
+    collaboration: { headline: TEXT },
+    setup: { headline: TEXT, body: TEXT },
+    plugins: { headline: TEXT, body: TEXT },
+  },
+  graphics: { window: TEXT, collaboration: TEXT, setup: TEXT, plugins: TEXT },
+  footer: { install_guide: TEXT, github: TEXT },
   install_box: {
     system: TEXT,
     unix: TEXT,
@@ -25,49 +33,7 @@ const SHAPE = {
     not_live: TEXT,
   },
   guide: { label: TEXT, contents: TEXT },
-  sections: {
-    composition: { label: TEXT, headline: TEXT, lede: TEXT },
-    fleet: { label: TEXT, headline: TEXT, lede: TEXT },
-    plugins: { label: TEXT, headline: TEXT, lede: TEXT },
-    browser: { label: TEXT, headline: TEXT, lede: TEXT },
-    persistence: { label: TEXT, headline: TEXT, lede: TEXT },
-    install: {
-      label: TEXT,
-      agents: { claude_code: TEXT, codex: TEXT, antigravity: TEXT, pi: TEXT, planned: TEXT },
-      guide_link: TEXT,
-      github_link: TEXT,
-    },
-  },
-  demos: {
-    buttons: { replay: TEXT, pause: TEXT, play: TEXT },
-    fleet: {
-      states: { working: TEXT, needs_you: TEXT, done: TEXT, turn_ended: TEXT, stopped: TEXT },
-      needs_you_count: TEXT,
-      hint: TEXT,
-      hint_touch: TEXT,
-      answer: TEXT,
-      answered_by_you: TEXT,
-      answered_by_demo: TEXT,
-    },
-    persistence: {
-      buttons: { close: TEXT, crash: TEXT, update: TEXT, open: TEXT },
-      host: TEXT,
-      closed: TEXT,
-      crashed: TEXT,
-      updating: TEXT,
-      updated: TEXT,
-      away: TEXT,
-    },
-    descriptions: {
-      hero: TEXT,
-      composition: TEXT,
-      fleet: TEXT,
-      plugins: TEXT,
-      browser: TEXT,
-      persistence: TEXT,
-    },
-  },
-  footer: { line: TEXT, license: TEXT },
+  not_found: { title: TEXT, code: TEXT, headline: TEXT, link: TEXT },
 } as const;
 
 type Shape = { readonly [key: string]: typeof TEXT | typeof LIST | Shape };

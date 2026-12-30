@@ -131,8 +131,9 @@ async function check(file) {
       problems.push(`${relative(out, file)}: root-absolute ${ref}`);
       continue;
     }
-    if (ref === './') continue;
-    const target = resolve(dirname(file), ref.split(/[?#]/)[0]);
+    const path = ref.split(/[?#]/)[0];
+    if (path === './') continue;
+    const target = resolve(dirname(file), path);
     if (!target.startsWith(out + sep) || !existsSync(target)) problems.push(`${relative(out, file)}: missing ${ref}`);
   }
 }

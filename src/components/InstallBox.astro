@@ -1,7 +1,8 @@
 ---
 /* The install command with a tab per system. The tabs are radio inputs, so
  * switching works with no script; the script only picks the visitor's system
- * on load and runs the copy button. Until Floti is released (src/release.ts),
+ * on load and runs the copy button. What a page puts inside the component
+ * follows the command (the hero's links). Until Floti is released (src/release.ts),
  * the box marks its commands as not live yet. */
 import { copy } from '../copy';
 import { released } from '../release';
@@ -44,5 +45,10 @@ const commands = {
       {text.copy}
     </button>
   </div>
+  <slot />
   <span class="sr-only" aria-live="polite" data-copy-status></span>
 </div>
+
+<script>
+  import '../scripts/install-box.ts';
+</script>

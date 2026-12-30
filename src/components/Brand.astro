@@ -1,0 +1,13 @@
+---
+/* The ship beside the wordmark, as the bar, the footer and the not-found page
+ * show it. The ship has a cut for each size it is drawn at, less detailed the
+ * smaller it is; the page's width picks one (global.css). The cuts themselves
+ * are in the page once, from ShipCuts.astro. */
+import Logo from './Logo.astro';
+---
+
+<span class="brand">
+  <svg class="ship ship-mid" aria-hidden="true" focusable="false"><use href="#ship-mid"></use></svg>
+  <svg class="ship ship-least" aria-hidden="true" focusable="false"><use href="#ship-least"></use></svg>
+  <Logo kind="word" />
+</span>

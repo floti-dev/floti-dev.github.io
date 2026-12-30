@@ -16,8 +16,15 @@
   gap: 18px;
   max-width: 760px;
 }
+.guide-top h1 {
+  font-size: clamp(36px, 9.23vw, 64px);
+  line-height: 1;
+}
 .guide-top .lede {
   max-width: 56ch;
+  margin: 0;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.5;
 }
 .guide-notice {
   margin: 4px 0 0;
@@ -25,10 +32,10 @@
   padding: 14px 18px;
   font-size: 15.5px;
   line-height: 1.55;
-  color: var(--text);
-  background: var(--raised);
+  color: var(--ink);
+  background: var(--pale);
   border: 1px solid var(--edge);
-  border-left: 3px solid var(--lead);
+  border-left: 3px solid var(--accent);
   border-radius: 8px;
 }
 .guide-top .install {
@@ -62,7 +69,7 @@
 }
 @media (hover: hover) {
   .guide-toc a:hover {
-    color: var(--text);
+    color: var(--ink);
     border-color: var(--edge-strong);
   }
 }
@@ -118,20 +125,17 @@
   margin: clamp(44px, 5vw, 60px) 0 18px;
   padding-top: 26px;
   border-top: 1px solid var(--edge);
-  font: italic 800 clamp(24px, 3vw, 32px) / 1.15 var(--display);
-  letter-spacing: -0.02em;
-  color: var(--light);
+  font: 500 clamp(26px, 3vw, 34px) / 1.15 var(--body);
+  letter-spacing: -0.045em;
+  color: var(--ink);
   text-wrap: balance;
-  /* clear of the sticky bar when reached by a link */
-  scroll-margin-top: 72px;
+  scroll-margin-top: 12px;
 }
 .prose h3 {
   margin: 36px 0 12px;
-  font: 600 12px/1.4 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--subtle);
-  scroll-margin-top: 72px;
+  font: 500 15px/1.4 var(--body);
+  color: var(--muted);
+  scroll-margin-top: 12px;
 }
 
 .prose p {
@@ -141,7 +145,7 @@
 }
 .prose strong {
   font-weight: 600;
-  color: var(--light);
+  color: var(--ink);
 }
 .prose ul,
 .prose ol {
@@ -153,11 +157,11 @@
   margin-top: 8px;
 }
 .prose li::marker {
-  color: var(--subtle);
+  color: var(--muted);
 }
 .prose ol > li::marker {
-  font: 600 0.9em var(--mono);
-  color: var(--lead);
+  font: 500 1em var(--body);
+  color: var(--accent);
 }
 
 /* commands and paths in running text; a long path breaks rather than
@@ -165,8 +169,8 @@
 .prose code {
   padding: 0.08em 0.38em;
   font: 400 0.86em/1.5 var(--mono);
-  color: var(--text);
-  background: var(--raised);
+  color: var(--ink);
+  background: var(--pale);
   border: 1px solid var(--edge);
   border-radius: 5px;
   overflow-wrap: anywhere;
@@ -181,7 +185,7 @@
   margin: 0 0 20px;
   padding: 16px 18px;
   overflow-x: auto;
-  background: var(--deep);
+  background: var(--surface);
   border: 1px solid var(--edge);
   border-radius: 10px;
   scrollbar-width: thin;
@@ -206,10 +210,8 @@
   position: absolute;
   top: 11px;
   left: 18px;
-  font: 600 11px/1 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--subtle);
+  font: 500 13px/1 var(--body);
+  color: var(--muted);
 }
 .prose pre:has(> code.language-sh)::before {
   content: 'sh';
@@ -229,10 +231,8 @@
 .prose th {
   padding: 0 16px 10px 0;
   text-align: left;
-  font: 600 12px/1.4 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--subtle);
+  font: 500 15px/1.4 var(--body);
+  color: var(--muted);
   border-bottom: 1px solid var(--edge-strong);
 }
 .prose td {
@@ -243,14 +243,14 @@
 .prose td:first-child {
   width: 38%;
   font-weight: 500;
-  color: var(--light);
+  color: var(--ink);
 }
 
 .prose blockquote {
   margin: 0 0 18px;
   padding: 2px 0 2px 18px;
-  border-left: 3px solid var(--lead);
-  color: var(--text);
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
 }
 .prose blockquote p:last-child {
   margin-bottom: 0;
@@ -282,7 +282,7 @@
   .prose tr {
     margin-bottom: 10px;
     padding: 14px 16px;
-    background: var(--raised);
+    background: var(--pale);
     border: 1px solid var(--edge);
     border-radius: 10px;
   }

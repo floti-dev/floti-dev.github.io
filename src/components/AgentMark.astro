@@ -1,0 +1,13 @@
+---
+/* One agent's mark, always beside its name, so it is decorative. */
+import { agents, type AgentId } from '../agents';
+import { inlineSvg } from '../svg';
+
+interface Props {
+  agent: AgentId;
+}
+
+const { agent } = Astro.props;
+---
+
+<Fragment set:html={inlineSvg(agents[agent].mark, `mark mark-${agent}`)} />

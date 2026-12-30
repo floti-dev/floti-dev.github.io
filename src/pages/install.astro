@@ -13,11 +13,11 @@ import '../styles/guide.css';
 ---
 
 <Base title={top.title} description={top.description}>
-  <SiteHeader current="install" />
+  <SiteHeader />
 
   <main class="guide wrap">
     <header class="guide-top">
-      <p class="eyebrow lead">{copy.guide.label}</p>
+      <p class="eyebrow">{copy.guide.label}</p>
       <h1>{top.title}</h1>
       <p class="lede">{top.lede}</p>
       {
@@ -47,9 +47,5 @@ import '../styles/guide.css';
     </article>
   </main>
 
-  <SiteFooter />
-
-  <script>
-    import '../scripts/guide.ts';
-  </script>
+  <SiteFooter current="install" />
 </Base>

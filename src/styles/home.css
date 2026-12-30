@@ -1,0 +1,994 @@
+/* The home page: the tagline, the Floti window on its band of colour, the
+ * strip of agents and the three showcases. The showcases' drawings are laid
+ * out at one size and scale with their column, through --u: one pixel of the
+ * drawing. */
+
+@import '@fontsource/gelasio/latin-400-italic.css';
+
+/* ---------- the tagline */
+
+.hero-text {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 72px 0 64px;
+}
+.hero h1 {
+  font-size: min(var(--tagline-size), 5.77vw);
+  line-height: var(--tagline-leading);
+  letter-spacing: -0.068em;
+  white-space: nowrap;
+}
+.hero .line {
+  display: block;
+}
+.hero em {
+  font: var(--tagline-blue);
+  letter-spacing: var(--tagline-tracking);
+  color: var(--blue);
+}
+.hero-start {
+  flex: none;
+  width: 380px;
+  padding-bottom: 4px;
+}
+
+/* the install box, as part of the hero: the command on a line of its own,
+ * whole, over the filled Copy button and the links */
+.hero .install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  max-width: none;
+}
+.hero .install-os {
+  flex: 1 0 100%;
+}
+.hero .install-cmd {
+  display: contents;
+}
+.hero .install-line {
+  flex: 1 0 100%;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+.hero .copy {
+  height: 51px;
+  min-width: 96px;
+  padding: 0 20px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--ink);
+  border: 0;
+  border-radius: 30px;
+}
+.hero-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hero-links .hero-guide {
+  color: var(--muted);
+}
+.hero-docs .icon {
+  width: 17px;
+  stroke-width: 1.8;
+}
+@media (hover: hover) {
+  .hero .copy:hover {
+    background: color-mix(in srgb, var(--ink) 88%, var(--accent));
+  }
+  .hero-links a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ---------- the window's band: full width, from a little under the window's
+ * top edge */
+
+.hero-stage {
+  --band-top: 25px;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 72px;
+  /* the window's shadow ends with the band */
+  clip-path: inset(-48px 0 0);
+}
+.hero-stage::before,
+.hero-stage::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--band-top) 0 0;
+  background: var(--band);
+}
+.hero-stage::after {
+  background: url('../assets/grain.svg');
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+}
+@media (prefers-color-scheme: dark) {
+  .hero-stage {
+    --band-top: 121px;
+  }
+}
+
+/* ---------- the Floti window */
+
+.window {
+  width: min(1160px, 91%);
+  margin: 0 auto;
+  overflow: hidden;
+  font: 500 15px/1.3 var(--body);
+  color: var(--win-text);
+  background: var(--win-bg);
+  border: 1px solid var(--win-edge);
+  border-radius: 17px;
+  box-shadow: 0 25px 48px -12px #06141c66;
+}
+.window p {
+  margin: 0;
+}
+.win-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 51px;
+  padding: 0 18px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--win-title);
+}
+.win-title .ship {
+  width: 25px;
+  color: inherit;
+}
+.win-crumbs {
+  display: flex;
+  gap: 18px;
+  margin: 0 auto;
+}
+.win-controls {
+  display: flex;
+  gap: 17px;
+}
+.win-controls .icon {
+  width: 8px;
+  stroke-width: 3;
+}
+
+.win-body {
+  display: grid;
+  grid-template-columns: 48px 224px minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 6px;
+  padding: 0 7px 7px 0;
+}
+.win-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 12px 0;
+  color: #aebdc8;
+}
+.win-rail .icon {
+  width: 20px;
+  height: 20px;
+}
+.win-rail .icon:last-child {
+  margin-top: auto;
+}
+
+.win-side,
+.win-pane {
+  min-width: 0;
+  border-radius: 10px;
+}
+.win-side {
+  padding: 12px 8px;
+  background: var(--win-side);
+}
+.win-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 9px;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+.win-row.on {
+  background: var(--win-on);
+}
+.win-row .mark,
+.win-head .mark {
+  width: 17px;
+  height: 17px;
+}
+.win-row > .icon-plus {
+  width: 12px;
+  margin: 0 1px 0 auto;
+  stroke-width: 2.6;
+}
+.win-group {
+  gap: 13px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--win-small);
+}
+.win-group.next {
+  margin-top: 20px;
+}
+.win-group .icon {
+  width: 8px;
+  margin: 6px -1px 0 0;
+  stroke-width: 3;
+}
+.win-child .icon {
+  width: 11px;
+  margin-top: -8px;
+  stroke-width: 2.6;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  background: var(--win-running);
+  border-radius: 50%;
+}
+.dot.waiting {
+  background: var(--win-waiting);
+}
+
+.win-pane {
+  padding: 20px;
+  background: var(--win-term);
+}
+.win-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  white-space: nowrap;
+}
+.win-agent {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--win-small);
+}
+
+.term {
+  font: 400 14px/1.72 var(--mono);
+  font-variant-ligatures: none;
+  color: var(--win-code);
+}
+.term .ask {
+  margin-bottom: 15px;
+  padding: 9px 12px;
+  color: #fff;
+  background: var(--win-ask);
+  border-radius: 5px;
+}
+.term .gap {
+  margin-top: 1.72em;
+}
+.term .step {
+  position: relative;
+  padding-left: 1.2em;
+}
+.term .step::before {
+  content: '';
+  position: absolute;
+  left: 0.07em;
+  top: 0.63em;
+  width: 0.46em;
+  height: 0.46em;
+  background: var(--win-green);
+  border-radius: 50%;
+}
+.term .tick {
+  position: relative;
+  padding-left: 1.36em;
+}
+.term .tick .icon {
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.75em;
+  height: 0.75em;
+  color: var(--win-green);
+  stroke-width: 3;
+}
+.term .aqua {
+  color: var(--win-aqua);
+}
+.term .green {
+  color: var(--win-green);
+}
+.term .dim {
+  color: var(--win-dim);
+}
+.term .time {
+  margin-left: 14px;
+}
+.term .sent .icon {
+  width: 0.9em;
+  height: 0.9em;
+  margin: 0 11px 0 -0.18em;
+  vertical-align: -0.1em;
+  stroke-width: 2.4;
+}
+.term .cursor {
+  display: inline-block;
+  width: 0.75em;
+  height: 1em;
+  vertical-align: -0.12em;
+  background: var(--win-code);
+}
+.diff {
+  margin: 12px -20px 14px;
+  font-size: 13px;
+}
+.diff > div {
+  padding: 3px 16px;
+}
+.diff p {
+  display: flex;
+  gap: 13px;
+}
+.gone {
+  color: var(--win-gone);
+  background: var(--win-gone-bg);
+}
+.added {
+  color: var(--win-added);
+  background: var(--win-added-bg);
+}
+
+/* ---------- the strip of agents */
+
+.agents {
+  display: flex;
+  justify-content: space-between;
+  margin-block: 0;
+  padding: 41px 0;
+  list-style: none;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.agents li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+.agents .mark {
+  width: 23px;
+  height: 23px;
+}
+.agents .unsupported {
+  color: var(--unsupported);
+}
+
+/* ---------- the showcases */
+
+.showcase {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.hot {
+  stroke: var(--hot);
+}
+.cool {
+  stroke: var(--cool);
+}
+.violet {
+  stroke: var(--violet);
+}
+stop.hot {
+  stop-color: var(--hot);
+}
+stop.cool {
+  stop-color: var(--cool);
+}
+
+/* First Party Agent Collaboration */
+.collaboration {
+  container-type: inline-size;
+  padding: 64px 0 42px;
+}
+.collaboration h2 {
+  font-size: 54px;
+  line-height: 1.01;
+  letter-spacing: -0.055em;
+  text-align: center;
+}
+.flow {
+  --u: min(1px, 100cqi / 1160);
+  position: relative;
+  width: calc(1160 * var(--u));
+  height: calc(384 * var(--u));
+  margin: 14px auto 0;
+  background: radial-gradient(
+    ellipse at 50% 75%,
+    color-mix(in srgb, var(--cool) 11%, transparent),
+    transparent 51%
+  );
+}
+.flow p {
+  margin: 0;
+}
+.flow-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.flow-lines circle {
+  fill: var(--bg);
+}
+.flow-card {
+  position: absolute;
+  top: calc(38 * var(--u));
+  width: calc(320 * var(--u));
+  min-height: calc(162 * var(--u));
+  padding: calc(23 * var(--u)) calc(24 * var(--u));
+  font-size: calc(18 * var(--u));
+  line-height: 1.45;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: calc(16 * var(--u));
+  box-shadow: 0 12px 32px #0617170f;
+}
+.flow-ask {
+  left: 0;
+}
+.flow-done {
+  right: 0;
+}
+.flow-helper {
+  top: calc(187 * var(--u));
+  left: calc(403 * var(--u));
+  width: calc(354 * var(--u));
+}
+.flow-agent,
+.flow-check,
+.flow-receipt {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--u));
+}
+.flow-agent {
+  margin-bottom: calc(14 * var(--u));
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+}
+.flow-agent .mark {
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+}
+.flow-check {
+  font-size: calc(17 * var(--u));
+  line-height: 1.7;
+}
+.flow-check .icon {
+  width: 0.76em;
+  color: var(--ok);
+  stroke-width: 4.6;
+}
+.flow .flow-receipt {
+  margin-top: calc(12 * var(--u));
+  font-size: calc(16 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ok);
+}
+.flow-receipt .mark {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+.flow-receipt span {
+  margin: 0 0.3em;
+}
+.flow-edit {
+  position: absolute;
+  top: calc(76 * var(--u));
+  left: 50%;
+  display: grid;
+  padding: calc(10 * var(--u)) calc(16 * var(--u));
+  transform: translateX(-50%);
+  font: 400 calc(16 * var(--u)) / 1.8 var(--mono);
+  font-variant-ligatures: none;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ok);
+  background: var(--bg);
+}
+.flow-edit span:first-child {
+  font-size: calc(14 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--muted);
+}
+
+/* the two showcases with their text beside the drawing */
+.split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 480px;
+}
+.split.graphic-first {
+  flex-direction: row-reverse;
+}
+.split-text {
+  width: 47%;
+}
+.split h2 {
+  max-width: 515px;
+  font-size: 51px;
+  line-height: 1.06;
+}
+.split-text p {
+  max-width: 460px;
+  margin: 24px 0 0;
+  font-size: 20px;
+  line-height: 1.47;
+  text-wrap: pretty;
+  color: var(--muted);
+}
+.split-graphic {
+  container-type: inline-size;
+  flex: 0 1 600px;
+  min-width: 0;
+}
+
+.drawing {
+  --u: min(1px, 100cqi / 600);
+  position: relative;
+  width: calc(600 * var(--u));
+  height: calc(360 * var(--u));
+  font-size: calc(21 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+}
+.drawing ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.drawing p {
+  margin: 0;
+}
+.drawing code {
+  display: block;
+  font: 400 calc(17 * var(--u)) / 1.32 var(--mono);
+}
+.card {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: calc(17 * var(--u));
+  box-shadow: 0 15px 37px #06182814;
+}
+.card .mark,
+.card .icon {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+/* Take your setup with you */
+.setup > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.setup circle {
+  fill: var(--cool);
+}
+.setup-sources li {
+  position: absolute;
+  left: calc(23 * var(--u));
+  padding-left: calc(16 * var(--u));
+  border-left: calc(4 * var(--u)) solid;
+}
+.setup-sources code {
+  margin-top: calc(9 * var(--u));
+  color: var(--muted);
+}
+.setup-sources li:nth-child(1) {
+  top: calc(39 * var(--u));
+  border-color: var(--hot);
+}
+.setup-sources li:nth-child(2) {
+  top: calc(147 * var(--u));
+  border-color: var(--cool);
+}
+.setup-sources li:nth-child(3) {
+  top: calc(255 * var(--u));
+  border-color: var(--violet);
+}
+.setup-session {
+  top: calc(44 * var(--u));
+  left: calc(330 * var(--u));
+  width: calc(242 * var(--u));
+  height: calc(272 * var(--u));
+  padding: calc(22 * var(--u)) calc(23 * var(--u));
+}
+.setup-name {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding-bottom: calc(15 * var(--u));
+  border-bottom: 1px solid var(--edge);
+}
+.setup-session p {
+  margin: calc(18 * var(--u)) 0;
+  font-size: calc(16 * var(--u));
+  font-weight: 400;
+  color: var(--muted);
+}
+.setup-session li {
+  margin-top: calc(14 * var(--u));
+  padding-left: calc(12 * var(--u));
+  border-left: max(2px, 3 * var(--u)) solid var(--hot);
+}
+.setup-session li:nth-child(2) {
+  border-color: var(--cool);
+}
+.setup-session li:nth-child(3) {
+  border-color: var(--violet);
+}
+
+/* Bring your own tools into Floti */
+.board {
+  inset: calc(18 * var(--u)) calc(14 * var(--u));
+  padding: calc(21 * var(--u)) calc(24 * var(--u));
+}
+.board-title,
+.board-head {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+.board-title .icon {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  color: var(--cool);
+  stroke-width: 2.2;
+}
+.board-title span,
+.board-head span {
+  margin-left: auto;
+  font-size: calc(16 * var(--u));
+  color: var(--muted);
+}
+.board-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(24 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+.board-head,
+.ticket {
+  font-size: calc(18 * var(--u));
+}
+.ticket {
+  height: calc(49 * var(--u));
+  margin-top: calc(11 * var(--u));
+  padding: calc(12 * var(--u)) calc(15 * var(--u));
+  background: var(--pale);
+  border-radius: calc(8 * var(--u));
+}
+.ticket.slot {
+  background: none;
+  border: calc(2 * var(--u)) dashed var(--edge);
+}
+.ticket.moved {
+  padding-left: calc(45 * var(--u));
+  color: var(--cool);
+  background: color-mix(in srgb, var(--cool) 14%, var(--surface));
+}
+.board-arrow {
+  position: absolute;
+  top: calc(159 * var(--u));
+  left: calc(189 * var(--u));
+  width: calc(180 * var(--u));
+  height: calc(50 * var(--u));
+  stroke: var(--cool);
+}
+.drawing .board-log {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--u));
+  margin-top: calc(20 * var(--u));
+  padding-top: calc(15 * var(--u));
+  font-size: calc(16 * var(--u));
+  font-weight: 400;
+  color: var(--muted);
+  border-top: 1px solid var(--edge);
+}
+.board-log b {
+  margin: 0 0.12em;
+  font-weight: 500;
+  color: var(--ink);
+}
+.board-log .mark {
+  color: var(--ink);
+}
+
+/* ---------- narrower: the install box goes under the tagline, where the two
+ * no longer fit side by side */
+
+@media (max-width: 1199.98px) {
+  .hero-text {
+    display: block;
+    padding: clamp(40px, 7vw, 64px) 0 clamp(30px, 6vw, 56px);
+  }
+  .hero h1 {
+    font-size: min(var(--tagline-size), 9.23vw);
+  }
+  .hero-start {
+    width: auto;
+    max-width: 440px;
+    padding: 32px 0 0;
+  }
+}
+
+/* the window loses its sidebar */
+
+@media (max-width: 1119.98px) {
+  .win-body {
+    grid-template-columns: 48px minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+  .win-side {
+    display: none;
+  }
+  .split-text {
+    width: 44%;
+  }
+  .split-graphic {
+    flex-basis: 53%;
+  }
+  .split h2 {
+    font-size: 42px;
+  }
+}
+
+/* the collaboration cards stack, and each showcase's text goes over its
+ * drawing */
+@media (max-width: 959.98px) {
+  .collaboration {
+    padding: 35px 0 11px;
+  }
+  .collaboration h2 {
+    max-width: 8.7em;
+    font-size: 36px;
+    line-height: 1.04;
+    text-align: left;
+  }
+  .flow {
+    --u: 0.8px;
+    width: auto;
+    max-width: 600px;
+    height: auto;
+    margin: 0;
+    padding: 20px 0 25px;
+  }
+  .flow-lines,
+  .flow-edit {
+    display: none;
+  }
+  .flow-card {
+    position: relative;
+    inset: auto;
+    width: 85%;
+    min-height: 0;
+    padding: 15px 17px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+  .flow-agent {
+    gap: 11px;
+    margin-bottom: 7px;
+  }
+  .flow .flow-check,
+  .flow .flow-receipt {
+    gap: 11px;
+    font-size: 14px;
+  }
+  .flow-receipt .mark {
+    width: 20px;
+    height: 20px;
+  }
+  .flow-helper {
+    margin: 29px 0 29px auto;
+  }
+  .flow-helper::before,
+  .flow-done::before {
+    content: '';
+    position: absolute;
+    top: -31px;
+    left: 30px;
+    width: 2px;
+    height: 30px;
+    background: var(--cool);
+  }
+  .flow-helper::after,
+  .flow-done::after {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: 27px;
+    width: 8px;
+    height: 8px;
+    border: solid var(--cool);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .flow-done::before {
+    right: 30px;
+    left: auto;
+  }
+  .flow-done::after {
+    right: 27px;
+    left: auto;
+  }
+
+  .split {
+    display: block;
+    min-height: 0;
+    padding: 35px 0 23px;
+  }
+  .split-text {
+    width: auto;
+  }
+  .split h2 {
+    font-size: 32px;
+  }
+  .split-text p {
+    margin: 15px 0 8px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .split-graphic {
+    max-width: 600px;
+    margin-top: 25px;
+  }
+
+  .agents {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 18px;
+    padding: 25px 0;
+    font-size: 14px;
+  }
+  .agents li {
+    gap: 6px;
+  }
+  .agents .mark {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* the second session goes, and there is room for the sidebar again */
+@media (min-width: 740px) and (max-width: 859.98px) {
+  .win-body {
+    grid-template-columns: 48px 224px minmax(0, 1fr);
+  }
+  .win-side {
+    display: block;
+  }
+  .win-second {
+    display: none;
+  }
+}
+
+/* a phone: one session on its own */
+@media (max-width: 739.98px) {
+  .hero h1 {
+    line-height: 1.05;
+  }
+  .hero-start {
+    max-width: none;
+    padding-top: 24px;
+  }
+  .hero .install {
+    gap: 12px 14px;
+  }
+  .hero .copy {
+    height: 44px;
+    min-width: 84px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  .hero-links {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .hero-docs .icon {
+    width: 14px;
+  }
+
+  .hero-stage {
+    --band-top: 78px;
+    padding-bottom: 33px;
+  }
+  .window {
+    font-size: 13px;
+    border-radius: 11px;
+  }
+  .win-title {
+    gap: 6px;
+    height: 42px;
+    font-size: 12px;
+  }
+  .win-crumbs {
+    gap: 14px;
+  }
+  .win-body {
+    display: block;
+    padding: 0 5px 5px;
+  }
+  .win-rail,
+  .win-side,
+  .win-second {
+    display: none;
+  }
+  .win-pane {
+    padding: 13px;
+  }
+  .win-head {
+    height: 23px;
+    margin-bottom: 13px;
+  }
+  .term .ask {
+    margin-bottom: 16px;
+  }
+  .term,
+  .diff {
+    font-size: 12px;
+  }
+  .diff {
+    margin: 12px -13px 10px;
+  }
+}
+@media (max-width: 369.98px) {
+  .hero .install {
+    column-gap: 10px;
+  }
+  .hero .copy {
+    min-width: 72px;
+    padding: 0 12px;
+  }
+  .hero-links {
+    gap: 10px;
+  }
+  .hero-links a {
+    gap: 7px;
+  }
+  .win-controls {
+    display: none;
+  }
+}

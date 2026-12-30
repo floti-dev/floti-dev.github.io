@@ -1,82 +1,90 @@
-/* Colour tokens: the brand's Sky palette.
- *
- * The page tokens are the palette's own values; the --fl-* tokens are the
- * matching Floti theme (Floti Sky.json), one custom property per theme role,
- * so the app window in the demos wears the same theme the app would. */
+/* Colour and type. Ink is the dark look and Salt the light one; the page
+ * follows the system's setting. A page's theme-color (src/layouts/Base.astro)
+ * repeats each look's --bg. */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 
-  /* Page */
-  --ground: #182327;
-  --deep: #111a1d;
-  --raised: #1f2c31;
-  --ship: #2f444c;
-  --light: #ced2d1;
-  --word: #8fd3e0;
-  --text: #f3f4f1;
-  --muted: #a3b1b4;
-  --subtle: #80908f;
-  --hi: #e2603a;
-  --lead: #8fd3e0;
-  --lead-text: #c2ebf2;
-  --edge: rgb(206 210 209 / 0.1);
-  --edge-strong: rgb(206 210 209 / 0.18);
-  --silhouette: rgb(0 0 0 / 0.36);
-  --code-ghost: rgb(143 211 224 / 0.07);
-  /* Claude's mark in its own colour (simple-icons' claude hex), in the
-   * install section's row of agents. OpenAI's mark is one colour, so Codex
-   * takes the page's text colour. */
-  --agent-claude: #d97757;
+  /* Salt */
+  --bg: #f8f7f2;
+  --ink: #132e35;
+  --muted: #4f666b;
+  /* the agents Floti does not support, on the strip */
+  --unsupported: #657277;
+  --accent: #226b73;
+  --blue: #2269a9;
+  --surface: #ffffff;
+  --pale: #edf1ee;
+  --edge: #d6dcd9;
+  --edge-strong: #a9b6b5;
+  --hot: #c65230;
+  --cool: #136e80;
+  --violet: #7550aa;
+  --ok: #26784d;
+  --band: linear-gradient(115deg, #ecc7a6, #e2ddc8 35%, #94c9ce 75%, #5ca2b1);
 
-  /* Floti Sky */
-  --fl-bg: #111a1d;
-  --fl-surface: #182327;
-  --fl-surface-raised: #1f2c31;
-  --fl-surface-sunken: #0c1315;
-  --fl-hover: #213037;
-  --fl-active: #2a3b42;
-  --fl-border: rgb(206 210 209 / 0.08);
-  --fl-border-strong: rgb(206 210 209 / 0.16);
-  --fl-fg: #f3f4f1;
-  --fl-fg-muted: #a3b1b4;
-  --fl-fg-subtle: #80908f;
-  --fl-accent: #8fd3e0;
-  --fl-accent-fg: #182327;
-  --fl-accent-soft: rgb(143 211 224 / 0.14);
-  --fl-accent-soft-hover: rgb(143 211 224 / 0.26);
-  --fl-accent-text: #c2ebf2;
-  --fl-success: #8fc79a;
-  --fl-warn: #e6b662;
-  --fl-danger: #ef7d76;
-  --fl-hue-blue: #7fb0f0;
-  --fl-hue-teal: #5fc4b8;
-  --fl-hue-green: #88c483;
-  --fl-hue-amber: #e2bb68;
-  --fl-hue-orange: #f09a66;
-  --fl-hue-red: #ec8584;
-  --fl-hue-pink: #e594c8;
-  --fl-hue-violet: #b99deb;
+  /* the tagline, and the words in it set in blue */
+  --tagline-size: 83px;
+  --tagline-leading: 1.016;
+  --tagline-blue: italic 400 1.05em/0 var(--serif);
+  --tagline-tracking: -0.06em;
 
-  /* The terminal keeps its own ground in every theme (DESIGN.md §6). */
-  --term: #11121a;
-  --term-fg: #d4d6e0;
-  --term-dim: #7f8396;
-  --term-green: #8fcf8a;
-  --term-yellow: #e5c07b;
-  --term-blue: #82aaff;
-  --term-red: #f07178;
+  /* the dragon's eye on the ship, the same in both looks */
+  --ship-eye: #e2603a;
 
-  /* Type */
-  --display: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  /* the agents' own colours, the same in both looks */
+  --claude: #e47849;
+  --antigravity: #6596ee;
+
+  /* The Floti window, dark in both looks */
+  --win-bg: #111a1d;
+  --win-edge: #45565d;
+  --win-side: #1f2c31;
+  --win-on: #2a3b42;
+  --win-term: #11121a;
+  --win-ask: #222b34;
+  --win-text: #dce3e7;
+  --win-code: #cfdae0;
+  --win-title: #abb8c0;
+  --win-small: #96a6b3;
+  --win-dim: #99abb9;
+  --win-aqua: #8fd3e0;
+  --win-green: #78dbc1;
+  --win-running: #8fc79a;
+  --win-waiting: #e6b662;
+  --win-gone: #ffaaa1;
+  --win-gone-bg: #44252a;
+  --win-added: #8adabd;
+  --win-added-bg: #16312c;
+
   --body: 'IBM Plex Sans', system-ui, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --serif: 'Gelasio', Georgia, serif;
+}
 
-  --page-max: 1120px;
-  /* the demos' column, wider than the text where the viewport allows */
-  --wide-max: 1320px;
-  --wide-gutter: clamp(16px, 2.5vw, 48px);
-  --gutter: max(16px, env(safe-area-inset-left, 0px));
-  /* the demo window's colour changes fade rather than snap */
-  --fade: 400ms ease;
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Ink */
+    --bg: #0b1012;
+    --ink: #f0f5f4;
+    --muted: #a1b1b5;
+    --unsupported: #7a8385;
+    --accent: #9adce6;
+    --blue: #87caff;
+    --surface: #182327;
+    --pale: #202f35;
+    --edge: #344349;
+    --edge-strong: #56676e;
+    --hot: #fa9774;
+    --cool: #7bd4d4;
+    --violet: #c6acf7;
+    --ok: #93dbaf;
+    --band: radial-gradient(ellipse at 80% 130%, #fcb384, transparent 54%),
+      linear-gradient(126deg, #408997, #263d6b 45%, #77578c 80%, #d88066);
+
+    --tagline-size: 82px;
+    --tagline-leading: 0.99;
+    --tagline-blue: inherit;
+    --tagline-tracking: inherit;
+  }
 }

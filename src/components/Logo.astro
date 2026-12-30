@@ -1,31 +1,19 @@
 ---
-/* The brand artwork in src/assets/brand, taken from the vector files of the
- * approved logo. Inlined so the page's tokens colour each part: .ship the
- * body, .light the lockup's ship on the dark page, .word the letters, .hi the
- * f, </>, eye and underscore. */
-import mark from '../assets/brand/ship-mark.svg?raw';
-import lockup from '../assets/brand/lockup.svg?raw';
+/* The brand artwork in src/assets/brand, in the colours the page gives it
+ * (global.css): the wordmark, and the ship in the cut for a small size, for a
+ * place that shows it at one size only. Brand.astro draws the ship beside the
+ * wordmark. */
+import ship from '../assets/brand/ship-least-plain-sail.svg?raw';
 import word from '../assets/brand/wordmark.svg?raw';
-import silhouette from '../assets/brand/ship-silhouette.svg?raw';
+import { inlineSvg } from '../svg';
 
 interface Props {
-  /** mark: the bare ship; lockup: the ship beside the wordmark; word: the
-   * wordmark alone; silhouette: the ship in one colour. */
-  kind: 'mark' | 'lockup' | 'word' | 'silhouette';
-  class?: string;
-  /** An accessible name; without one the drawing is decorative. */
-  label?: string;
+  /** ship-small: the ship under 28px. */
+  kind: 'ship-small' | 'word';
 }
 
-const { kind, class: className, label } = Astro.props;
-const source = { mark, lockup, word, silhouette }[kind];
-
-// Swap the file's own role and name for the ones this use needs.
-const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
-const svg = source
-  .trim()
-  .replace(/\s(role|aria-label)="[^"]*"/g, '')
-  .replace('<svg ', `<svg class="logo-svg${className ? ` ${className}` : ''}" ${a11y} preserveAspectRatio="xMinYMin meet" `);
+const { kind } = Astro.props;
+const [source, className] = { 'ship-small': [ship, 'ship ship-small'], word: [word, 'logo-word'] }[kind];
 ---
 
-<Fragment set:html={svg} />
+<Fragment set:html={inlineSvg(source, className)} />

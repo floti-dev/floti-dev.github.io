@@ -1,8 +1,10 @@
-# The wording of the floti.dev home page.
+# The wording of floti.dev: the home page, and the short labels of the install
+# guide and the not-found page.
 #
 # Change any text here and rebuild; nothing else needs touching. Every entry
 # is required: the build stops and names the entry if one is missing or empty.
-# Text inside a demo's drawing (terminal lines, file names) lives in the demo.
+# Text inside a drawing (terminal lines, file names) lives in the drawing, in
+# src/components/graphics, and the agents' names in src/agents.ts.
 
 # The browser tab's title, and the summary search engines and link previews show.
 page:
@@ -12,17 +14,67 @@ page:
 # The bar along the top of the page.
 nav:
   home: Floti, home # read out by screen readers for the logo link
-  install: Install
-  wiki: Wiki
+  features: Features # not shown on a phone
+  docs: Docs
   github: GitHub
 
-# The top of the page, above the looping Floti window: the tagline under the
-# name.
+# The top of the page, above the Floti window.
 hero:
-  headline: Be the captain of your fleet.
+  # The tagline, one entry a line; the words between *stars* are blue.
+  headline:
+    - The workspace
+    - for a *new era* of
+    - "*software development*."
+  docs: Read the docs # beside the install box's Copy button
 
-# The install command box, in the hero, in the install section and at the top
-# of the install guide.
+# The strip of agents under the window.
+agents:
+  unsupported: not yet supported # read out by screen readers after each muted agent's name
+
+# The showcases down the page, in order.
+showcases:
+  collaboration:
+    headline: First Party Agent Collaboration
+  setup:
+    headline: Take your setup with you.
+    body: >-
+      Save the tools, skills, and instructions you use every day in a profile.
+      Floti combines them with each project’s own rules.
+  plugins:
+    headline: Bring your own tools into Floti.
+    body: >-
+      Add a project dashboard, a release checklist, or a task board. Choose
+      which actions your agents can take through the same plugin.
+
+# What each drawing shows, read out by screen readers in place of the drawing.
+graphics:
+  window: >-
+    The Floti window with two sessions side by side. In Discount codes, Claude
+    Code edits src/checkout.ts and starts Checkout tests with Codex. In
+    Checkout tests, Codex runs three tests, which pass, and sends the result
+    back. The sidebar lists these sessions and Update docs under Storefront,
+    and Build preview on build-box over SSH.
+  collaboration: >-
+    Claude Code says it will add discount codes and asks Codex to check the
+    edge cases. While Claude Code edits checkout.ts, Codex checks that a valid
+    code applies, an expired code is rejected and the total never drops below
+    $0. Claude Code then says discount codes are ready, with 3 tests passed by
+    Codex.
+  setup: >-
+    Three sources feed one Claude Code session called Checkout: your profile
+    with /review, Storefront with /storybook and API with /db-migrate. The
+    session has all three skills.
+  plugins: >-
+    A task board for Storefront. Codex moved Discount codes from In progress
+    to In review, beside Tax calculation. Update receipts is still in
+    progress.
+
+# The line along the bottom of the pages.
+footer:
+  install_guide: Install guide # also in the hero, after Read the docs
+  github: GitHub
+
+# The install command box, in the hero and at the top of the install guide.
 install_box:
   system: Your system # read out by screen readers for the two tabs
   unix: macOS and Linux
@@ -40,140 +92,9 @@ guide:
   label: Install guide # the small label above the guide's headline
   contents: On this page # above the links to the guide's sections
 
-# The sections down the page, in order. Each has a small label above its
-# headline, the headline itself, and the paragraph under it.
-sections:
-  # Composition: projects and profiles composed into one session.
-  composition:
-    label: Composition
-    headline: Work across repositories in one session.
-    lede: >-
-      Add your projects to a workspace and one agent can use each repository’s
-      own instructions and skills.
-
-  # The fleet: sessions that start helpers, and every machine in one window.
-  fleet:
-    label: The fleet
-    headline: One window for all your agents.
-    lede: >-
-      Your agents can start helpers that report back when they finish. Floti
-      connects to your other computers through your existing SSH setup.
-
-  # Plugins.
-  plugins:
-    label: Plugins
-    headline: Build tools your agents can use.
-    lede: >-
-      Write a plugin to add your own views and features to Floti, like a task
-      board your agents can update.
-
-  # Built-in tools: the browser.
-  browser:
-    label: Built-in tools
-    headline: Watch your agents use the browser.
-    lede: >-
-      Your agent can open pages in a pane beside its terminal, where you can
-      follow along as it clicks through and takes screenshots.
-
-  # Persistence: sessions outlive the window.
-  persistence:
-    label: Persistence
-    headline: Your sessions keep running when you quit.
-    lede: >-
-      Floti host runs your sessions on each computer, even if Floti desktop
-      crashes or updates.
-
-  # Install: the last section, with the install command again. The only place
-  # the page names an agent.
-  install:
-    label: Install
-    # The row of agent marks under the paragraph: the agents Floti supports in
-    # full colour, then the ones still to come, greyed out.
-    agents:
-      claude_code: Claude Code
-      codex: Codex
-      antigravity: Antigravity
-      pi: Pi
-      planned: not yet supported # read out by screen readers after each greyed agent's name
-    guide_link: Install guide
-    github_link: Floti on GitHub
-
-# The demos: the button under each one, and what each drawing shows, read out
-# by screen readers in place of the drawing.
-demos:
-  buttons:
-    replay: Replay
-    pause: Pause
-    play: Play
-
-  # Agents that run agents: the words inside the drawing a visitor reads.
-  fleet:
-    states: # the chip on each helper's pane
-      working: working
-      needs_you: needs you
-      done: done
-      turn_ended: turn ended
-      stopped: stopped
-    needs_you_count: 1 needs you # on the status bar while tester waits
-    hint: Click to answer # beside tester's chip while it waits
-    hint_touch: Tap to answer # the same hint on a touch screen, which has nothing to click
-    answer: Answer tester # the button under the demo while tester waits
-    answered_by_you: you answered # after the y in tester's terminal
-    answered_by_demo: answered for you # when nobody clicked in time
-
-  # Sessions outlive the window: the buttons under the demo and the lines on
-  # the host strip that shows while the window is closed.
-  persistence:
-    buttons:
-      close: Close Floti
-      crash: Crash it
-      update: Update it
-      open: Open Floti
-    host: Floti host on this PC
-    closed: Floti desktop is closed. Your sessions are still running.
-    crashed: Floti desktop crashed, but everything it started is still running.
-    updating: Updating Floti
-    updated: Floti updated
-    away: while you were away
-  descriptions:
-    hero: >-
-      A project opens from Floti’s sidebar and a session starts as another tab
-      changes to “needs you.” The session starts two helpers in adjoining
-      panes before a note opens in Files.
-    composition: >-
-      A workspace links harbor-api, tidewater-web and lantern-docs in one
-      launch folder. The session uses each project’s instructions and skills
-      along with the backend profile’s shared instructions, skills and tools.
-      The agent edits two repositories to add a delivery note to the checkout
-      form and save it through the API.
-    fleet: >-
-      Floti’s sidebar shows sessions on this PC, the build-box server (24
-      milliseconds) and a laptop (41 milliseconds). On this PC, the lead
-      session “fix upload retry” starts scout, tester and docs from its
-      terminal. Each helper has a pane linked to the lead and a row below it
-      in the sidebar. Tester starts fixture-gen, then asks to raise a test
-      timeout. You can answer or let the demo answer after a few seconds. The
-      nightly build on build-box runs a helper to completion, and the laptop’s
-      meal planner ends its turn. As each local helper reports back, its pane
-      shrinks to a “stopped” label. The lead merges the fix once all three
-      reports are in.
-    plugins: >-
-      A plugin adds a task board to the sidebar. When the agent uses the
-      plugin to list open tasks and take HB-14 (Retry uploads on a 503), the
-      card moves from To do to In progress.
-    browser: >-
-      The agent fills in the name, email and card number on the checkout page
-      beside its terminal, clicks Pay and takes a screenshot. The terminal
-      lists each browser tool call, and the agent reports that payment failed
-      because the server rejects card numbers with spaces.
-    persistence: >-
-      Use the buttons below the window to close, crash or update Floti. Floti
-      host on this PC keeps all four sessions running as a clock ticks and
-      each ship counts turns. When Floti reopens the same tabs, each terminal
-      marks what happened while you were away.
-
-# The line along the bottom of the page: the ship, this line, and on the right
-# the licence, linked to the LICENSE file in the floti repository.
-footer:
-  line: Floti (pronounced FLOH-tee) is Old Norse for “fleet.”
-  license: Open source, MIT License
+# The page for an address that does not exist.
+not_found:
+  title: Not found - Floti # the browser tab
+  code: "404"
+  headline: Nothing here
+  link: floti.dev # to the home page

@@ -3,9 +3,8 @@
 The website for Floti, served at [floti.dev](https://floti.dev) by GitHub Pages.
 `CNAME` holds the domain.
 
-The home page and the install guide (`/install/`) are built with
-[Astro](https://astro.build) into static files; the not-found page is plain
-HTML in `public/` and is copied into the build unchanged. GitHub Pages serves
+The home page, the install guide (`/install/`) and the not-found page are
+built with [Astro](https://astro.build) into static files. GitHub Pages serves
 the built `dist/` folder, not the repository as it is: the Pages workflow
 (`.github/workflows/pages.yml`) runs `npm test`, builds and deploys it on
 every push to `main` and when run by hand, and the repository's Pages source
@@ -27,11 +26,16 @@ npm run preview:bundle # build, then preview/: the home page and the install
                        # (see scripts/preview-bundle.mjs)
 ```
 
-All of the home page's wording, from the nav to the footer and what each demo
-says to a screen reader, is in `copy.yaml` at the root, with a comment over
-each block saying where it shows. Edit it and rebuild; a missing or empty
-entry stops the build and names the entry. Text inside the demos' drawings
-(terminal lines, file names) stays in the demo components.
+All of the home page's wording, from the nav to the footer and what each
+drawing says to a screen reader, is in `copy.yaml` at the root, with a comment
+over each block saying where it shows. Edit it and rebuild; a missing or empty
+entry stops the build and names the entry. Text inside the drawings (terminal
+lines, file names) stays in their components, `src/components/graphics/`.
+
+The strip of agents is `src/agents.ts`: each agent's name, its mark and
+whether Floti supports it. An unsupported one shows muted. The marks are the
+SVG files in `src/assets/agents/`, each with a comment saying where it came
+from.
 
 The install guide's prose is `install.md` at the root: Markdown, with the
 headline, the paragraph under it and the not-released notice at its top. The
@@ -52,27 +56,34 @@ by hand.
   Content-Security-Policy allows the site's own files and nothing inline, so
   the build never inlines a stylesheet or script and markup has no `style`
   attributes.
-- The pages are written in the brand's Sky palette. `src/styles/tokens.css`
-  holds it, and the matching Floti theme for the app window in the demos.
-- The lockup, wordmark, ship and one-colour ship in `src/assets/brand/` are
-  the approved logo's vector files, cropped to the art and coloured from the
-  page's tokens. The nav shows the lockup, the hero and the install section
-  the wordmark, and the footer the one-colour ship.
-  The tab icons in `public/` are the round mark: an SVG, a 32px PNG and the
-  180px touch icon.
-- `public/og.png` is the 1200x630 picture a shared link shows: the lockup
-  over the hero's tagline on the Sky ground. Every page's `og:` and
+- The pages have two looks, Ink (dark) and Salt (light), and follow the
+  system's setting. `src/styles/tokens.css` holds both, and the colours of the
+  Floti window, which is dark in both. The `theme-color` lines in
+  `src/layouts/Base.astro` repeat each look's ground.
+- Type is IBM Plex Sans, with JetBrains Mono for commands and code. In Salt
+  the tagline's blue words are in Gelasio italic.
+- `src/assets/brand/` holds the logo's vector files: the wordmark, and the
+  ship in a cut for each size the pages draw it at, less detailed the smaller
+  it is. `ship-mid.svg` is for 40 to 127px (the bar, the footer, the not-found
+  page and the share picture), `ship-least.svg` for 28 to 39px (the same on a
+  phone) and `ship-least-plain-sail.svg` for less than 28px (the drawn Floti
+  window). They are coloured from the tokens.
+- The tab icons in `public/` are the dragon's head, as on the app's icon:
+  `favicon.svg` and the 32px PNG are `assets/brand/icon-dragon-circle.svg` in
+  the floti repository, and the 180px touch icon is `icon-dragon.svg` there.
+- `public/og.png` is the 1200x630 picture a shared link shows: the logo over
+  the hero's tagline in Ink. The home page's and the install guide's `og:` and
   `twitter:` meta point to it (`src/layouts/Base.astro`). It is
   `scripts/og-image.html` screenshotted with Playwright, which is not a
-  dependency of the site; after changing the lockup or `hero.headline`,
+  dependency of the site; after changing the logo or `hero.headline`,
   render it again with any Playwright install and commit the PNG:
-  `node scripts/og-image.mjs ../helm/node_modules/playwright` (or set
-  `PLAYWRIGHT` to the folder; without either it imports `playwright`).
-- Each section's demo is drawn in HTML, CSS and SVG and animated with GSAP:
-  it plays once when it comes into view, pauses off screen, and keeps its
-  final frame under reduced motion. Only the demos ship JavaScript.
-- The not-found page still uses the app's own colours (`public/site.css`,
-  named after the roles in the app's design system).
+  `node scripts/og-image.mjs ../floti/node_modules/playwright` (or set
+  `PLAYWRIGHT` to the folder; without either it imports `playwright`). Set
+  `PLAYWRIGHT_CHANNEL=chrome` to use the installed Chrome when that Playwright
+  has no browser of its own.
+- The Floti window and the showcases' graphics are drawn in HTML, CSS and SVG
+  and stand still. The only script the home page and the install
+  guide run is the install box's (`src/scripts/install-box.ts`).
 - Every page works at phone width.
 - Floti's release job (`release.yml`'s `floti-dev` job, in the floti
   repository) commits `install.sh`, `install.ps1`, `update.json` and
