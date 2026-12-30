@@ -2,7 +2,7 @@
 #
 #   irm https://floti.dev/install.ps1 | iex
 #
-# It installs floti 3.5.0 in your own folder,
+# It installs floti 3.6.0 in your own folder,
 # %LOCALAPPDATA%\Programs\Floti\bin, with no admin rights, puts that folder on
 # your PATH, then runs `floti setup`, which makes the host's key; the Floti
 # host starts when Floti or a connection needs it. It picks the floti for this computer's CPU, downloads it from the
@@ -58,11 +58,11 @@ function Get-Floti {
     }
   }
 
-  $version = '3.5.0'
-  $release = 'https://github.com/floti-dev/floti/releases/download/v3.5.0'
+  $version = '3.6.0'
+  $release = 'https://github.com/floti-dev/floti/releases/download/v3.6.0'
   $sums = @{
-    'windows-x64' = '99f41d31bab8430975a288794b7cee58a39aee86976c93019dfdb1267c37c80b'
-    'windows-arm64' = '6f02e37b118bd2e692eb90600ff632b683ce7d17f71dfc060249bbc0007b6309'
+    'windows-x64' = '2750a771ed349b34c08effef2de9230fafe787755a227b55800dd1c85c55782b'
+    'windows-arm64' = '34e6c49b8337599b7792b86b3032de67f48ea267f5948fb95f04ed0d657ddc1c'
   }
 
   # The computer's own CPU, as the system keeps it: an x64 PowerShell on an
