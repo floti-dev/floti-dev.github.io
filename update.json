@@ -2,42 +2,42 @@
   "schema": 1,
   "channels": {
     "stable": {
-      "version": "3.6.0",
-      "url": "https://github.com/floti-dev/floti/releases/download/v3.6.0/",
+      "version": "3.7.0",
+      "url": "https://github.com/floti-dev/floti/releases/download/v3.7.0/",
       "floti": {
         "windows-x64": {
-          "file": "floti-3.6.0-windows-x64.exe",
-          "sha256": "2750a771ed349b34c08effef2de9230fafe787755a227b55800dd1c85c55782b"
+          "file": "floti-3.7.0-windows-x64.exe",
+          "sha256": "c1a48f66fa9dac4392abfaa7dc442b69e0c13ecc5770b7eb637c9ccd684201b4"
         },
         "windows-arm64": {
-          "file": "floti-3.6.0-windows-arm64.exe",
-          "sha256": "34e6c49b8337599b7792b86b3032de67f48ea267f5948fb95f04ed0d657ddc1c"
+          "file": "floti-3.7.0-windows-arm64.exe",
+          "sha256": "4303c7fe5089f83a360a463b19dc4c2a3a2b53847d0b39054f870a206ef01077"
         },
         "macos-arm64": {
-          "file": "floti-3.6.0-macos-arm64",
-          "sha256": "2dec5872f61ae163940121f4cce364ba3c0a04eb9bef6b949cb21352626f7d10"
+          "file": "floti-3.7.0-macos-arm64",
+          "sha256": "382b90235efb0c1a872c86d748713076fcc16fb3a6861a79f4031b17019e938e"
         },
         "linux-x64": {
-          "file": "floti-3.6.0-linux-x64",
-          "sha256": "83703717ffcb36710aa571c529a9a21ff57d2a6ecbe61efa6f043b5fd0d778a5"
+          "file": "floti-3.7.0-linux-x64",
+          "sha256": "d8dc5460371ebeb832430c5e558780f172c603313ee532e8a9756d9873d2c4dd"
         },
         "linux-arm64": {
-          "file": "floti-3.6.0-linux-arm64",
-          "sha256": "87c4f4ec2e38cb39e7db056e104aed2f54e18f1f87489788b3414183d21c68cf"
+          "file": "floti-3.7.0-linux-arm64",
+          "sha256": "a9a040aeb5452573ef2793139d6960838a674d0aaeb2a5523c904ffd59091642"
         }
       },
       "desktop": {
         "windows-x64": {
-          "file": "Floti-3.6.0-setup.exe",
-          "sha256": "f0e139d675128178228603c2e888839d0d644167c630950f33de8ba5b3e1847c"
+          "file": "Floti-3.7.0-setup.exe",
+          "sha256": "e83a36b7cdf211f510a979f7245bd15bfb61877006f712221798b5558fc25e71"
         },
         "macos-arm64": {
-          "file": "Floti-3.6.0-arm64-mac.zip",
-          "sha256": "cbdbd20defa15263cd14d8823c1693952b40555a8de81672ed08d7deeafddfc5"
+          "file": "Floti-3.7.0-arm64-mac.zip",
+          "sha256": "14ce982fed1863551b6e4b5fe311e4ed275b88bea7ae3774bba3dd6752cb84fb"
         },
         "linux-x64": {
-          "file": "Floti-3.6.0-linux-x64.AppImage",
-          "sha256": "3d115be2d54da5d6079c77ad5a7df7adb839a77e19fce719f5db65a56e13094c"
+          "file": "Floti-3.7.0-linux-x64.AppImage",
+          "sha256": "1c11239eab1cb66d08da5de4d3a0a016e009ad5aad268ddfa05a25fd398d461e"
         }
       }
     }
